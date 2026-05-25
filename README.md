@@ -1,4 +1,4 @@
-# IA Security Skill — para Claude Code
+# 🛡️ IA Security Skill — para Claude Code
 
 > *Por António Lopes · Open Source · MIT*
 
@@ -11,19 +11,19 @@
 
 > 🇬🇧 [English version](README.en.md)
 
-> **Skill nativa do Claude Code** para auditoria de segurança defensiva pré-entrega — qualquer linguagem, framework, plataforma. Pensa como invasor, age como defensor, devolve fixes copy-paste.
+> 🛡️ **Skill nativa do Claude Code** para auditoria de segurança defensiva pré-entrega — qualquer linguagem, framework, plataforma. Pensa como invasor, age como defensor, devolve fixes copy-paste.
 
 > ⚠️ **Defensive Security Documentation — Educational Content.** Este repositório é **documentação** que ensina uma IA a *reconhecer* padrões de vulnerabilidade para os *corrigir* antes da entrega. Não contém código executável, kits de exploit ou malware. Todas as referências a payloads são strings ilustrativas em Markdown para reconhecimento de padrões pela IA auditora. Uso restrito a código próprio ou autorizado. *Nota para antivírus: este repo segue o mesmo formato pedagógico de OWASP CheatSheets, PayloadsAllTheThings e SecLists — strings de payload em documentação defensiva.*
 
-## Instalação — 1 comando
+## 📦 Instalação — 1 comando
 
 ```bash
 git clone https://github.com/antoniocostalopes/ia-security-skill ~/.claude/skills/seguranca
 ```
 
-Pronto. **Zero configuração por projeto, zero ficheiros copiados para os teus repos.** O Claude Code deteta a skill automaticamente em qualquer pasta onde corras `claude`.
+✅ Pronto. **Zero configuração por projeto, zero ficheiros copiados para os teus repos.** O Claude Code deteta a skill automaticamente em qualquer pasta onde corras `claude`.
 
-## Uso — 1 frase
+## 🚀 Uso — 1 frase
 
 Dentro de qualquer projeto:
 
@@ -33,26 +33,26 @@ claude
 > audita este projeto
 ```
 
-Em ~30 segundos recebes um relatório Markdown com score, attack chains, achados detalhados e fixes copy-paste.
+⏱️ Em ~30 segundos recebes um relatório Markdown com score, attack chains, achados detalhados e fixes copy-paste.
 
-Frases equivalentes que ativam a skill:
+💬 Frases equivalentes que ativam a skill:
 - *"audita este projeto"*
 - *"faz security review"*
 - *"audita src/ antes do deploy"*
 - *"vê se este código tem vulnerabilidades"*
 - *"usa a skill seguranca em [path]"*
 
-## O que cobre
+## 🔍 O que cobre
 
-### 24 análises universais (sempre carregadas)
+### 🧠 24 análises universais (sempre carregadas)
 XSS · SQLi · CSRF · Permissões · REST API · Endpoints públicos · Uploads · Tokens · Exposição de dados · Query Builders/ORMs · Sanitização · Webhooks · Criptografia · Auth/Sessão · Hardening · Headers HTTP · Dependências/supply chain · Business logic/race conditions · Server-side injections (Cmd/LFI/SSTI/Deserialization/XXE) · Open Redirect/SSRF · DoS · Logging · APIs modernas (OAuth/GraphQL/WebSocket) · Email/SMS
 
-> Plus 5 módulos meta: mindset do invasor, attack chains canónicos, técnicas de verificação, patterns de deteção, falsos positivos comuns.
+> ➕ Plus 5 módulos meta: mindset do invasor, attack chains canónicos, técnicas de verificação, patterns de deteção, falsos positivos comuns.
 
-### 18 linguagens
+### 💻 18 linguagens
 JavaScript/TypeScript · Python · PHP · Java · C#/.NET · Go · Ruby · Rust · Kotlin · Swift · Dart · C/C++ · Scala · Elixir · Shell/Bash · SQL · GraphQL · Solidity
 
-### 34 frameworks
+### 🔧 34 frameworks
 **PHP**: WordPress · Laravel · Symfony
 **Node**: Express · Fastify · NestJS · Next.js · Nuxt · Remix · SvelteKit · AdonisJS
 **Frontend**: React · Vue 3 · Angular · Astro · HTMX
@@ -63,49 +63,49 @@ JavaScript/TypeScript · Python · PHP · Java · C#/.NET · Go · Ruby · Rust 
 **Runtimes**: Bun · Deno · Hono
 **APIs**: REST/OpenAPI · GraphQL/Apollo · gRPC · tRPC
 
-### Track Mobile (MASVS-aligned)
+### 📱 Track Mobile (MASVS-aligned)
 iOS Native · Android Native · React Native · Flutter · Xamarin/MAUI · Ionic/Cordova/Capacitor + Storage local · Network/Cert pinning · Deep links · WebView · Biometric · Anti-jailbreak/root · Reverse Engineering · Store distribution
 
-### Desktop apps
+### 🖥️ Desktop apps
 Electron · Tauri · Wails — IPC security, renderer isolation, contextIsolation, allowlist, auto-update signing
 
-### Browser extensions
+### 🧩 Browser extensions
 Chrome · Firefox · Safari — Manifest v3, content scripts, message passing, CSP, permissions, web_accessible_resources
 
-### Outras áreas especializadas
-**Infraestrutura:** Containers/Kubernetes · Container runtime (Falco/AppArmor/seccomp/gVisor) · Service mesh (Istio/Linkerd mTLS) · IaC (Terraform/CloudFormation) · CI/CD pipelines
+### 🌐 Outras áreas especializadas
+🏗️ **Infraestrutura:** Containers/Kubernetes · Container runtime (Falco/AppArmor/seccomp/gVisor) · Service mesh (Istio/Linkerd mTLS) · IaC (Terraform/CloudFormation) · CI/CD pipelines
 
-**Cloud:** AWS · GCP · Azure
+☁️ **Cloud:** AWS · GCP · Azure
 
-**Identity & DNS:** DNS/DNSSEC (subdomain takeover, CAA, AXFR, rebinding) · Email infrastructure (SPF/DKIM/DMARC/BIMI/MTA-STS/TLS-RPT)
+🔐 **Identity & DNS:** DNS/DNSSEC (subdomain takeover, CAA, AXFR, rebinding) · Email infrastructure (SPF/DKIM/DMARC/BIMI/MTA-STS/TLS-RPT)
 
-**Web platforms:** WebAssembly (WASI, imports/exports, side-channel) · Service workers/PWA (cache poisoning, push auth)
+🌍 **Web platforms:** WebAssembly (WASI, imports/exports, side-channel) · Service workers/PWA (cache poisoning, push auth)
 
-**Arquitetura:** Multi-tenant SaaS (tenant isolation, RLS, cross-tenant IDOR)
+🏢 **Arquitetura:** Multi-tenant SaaS (tenant isolation, RLS, cross-tenant IDOR)
 
-**AI/ML/Web3:** LLM agent security (OWASP LLM Top 10, prompt injection, tool use, JWKS) · ML/AI security · Web3/Smart contracts
+🤖 **AI/ML/Web3:** LLM agent security (OWASP LLM Top 10, prompt injection, tool use, JWKS) · ML/AI security · Web3/Smart contracts
 
-**Verticals:** Game security (anti-cheat, IAP, server-authoritative) · IoT/Embedded
+🎮 **Verticals:** Game security (anti-cheat, IAP, server-authoritative) · IoT/Embedded
 
-**Crypto avançada:** Post-quantum crypto (ML-KEM/ML-DSA, híbridos, migration roadmap)
+🔮 **Crypto avançada:** Post-quantum crypto (ML-KEM/ML-DSA, híbridos, migration roadmap)
 
-**Compliance:** Privacidade/Compliance (GDPR/LGPD/CCPA/HIPAA/PCI-DSS)
+📋 **Compliance:** Privacidade/Compliance (GDPR/LGPD/CCPA/HIPAA/PCI-DSS)
 
-## Como funciona
+## ⚙️ Como funciona
 
 O Claude Code lê o frontmatter de [`SKILL.md`](SKILL.md) e ativa a skill quando o teu pedido bate com a descrição (ex: *"audita"*, *"security review"*, *"vulnerabilidades"*).
 
 A skill executa um workflow em 7 fases:
 
-1. **Reconhecimento** — lê manifests (`package.json`, `composer.json`, `requirements.txt`, `Info.plist`, `Dockerfile`, `manifest.json`, `tauri.conf.json`, `wails.json`, `*.tf`, `*.sol`, etc.) para detetar stack
-2. **Análise universal** — 24 categorias aplicadas a qualquer projeto
-3. **Análise específica** — carrega só os ficheiros de [`linguagens/`](linguagens/) e [`frameworks/`](frameworks/) relevantes
-4. **Attack chains** — combina achados (mínimo 3 cadeias) para escalar severidade
-5. **Self-review** — confidence scoring (95%/80%/60%/40%) e filtragem de falsos positivos
-6. **Score & blindagem** — fórmula em [`relatorio/score-blindagem.md`](relatorio/score-blindagem.md)
-7. **Relatório** — template fixo em [`relatorio/template.md`](relatorio/template.md)
+1. 🔎 **Reconhecimento** — lê manifests (`package.json`, `composer.json`, `requirements.txt`, `Info.plist`, `Dockerfile`, `manifest.json`, `tauri.conf.json`, `wails.json`, `*.tf`, `*.sol`, etc.) para detetar stack
+2. 🧪 **Análise universal** — 24 categorias aplicadas a qualquer projeto
+3. 🎯 **Análise específica** — carrega só os ficheiros de [`linguagens/`](linguagens/) e [`frameworks/`](frameworks/) relevantes
+4. 🔗 **Attack chains** — combina achados (mínimo 3 cadeias) para escalar severidade
+5. 🪞 **Self-review** — confidence scoring (95%/80%/60%/40%) e filtragem de falsos positivos
+6. 📈 **Score & blindagem** — fórmula em [`relatorio/score-blindagem.md`](relatorio/score-blindagem.md)
+7. 📝 **Relatório** — template fixo em [`relatorio/template.md`](relatorio/template.md)
 
-### Carregamento hierárquico — 3 camadas
+### 📚 Carregamento hierárquico — 3 camadas
 
 A IA carrega só o que precisa (não bloat por carregar tudo):
 
@@ -119,28 +119,28 @@ A IA carrega só o que precisa (não bloat por carregar tudo):
 + Outras áreas (se relevante)→ outras-areas/  (21 domínios especializados)
 ```
 
-Em runtime: 15-50 ficheiros ativos conforme stack.
+⚡ Em runtime: 15-50 ficheiros ativos conforme stack.
 
-## Output
+## 📊 Output
 
 Relatório Markdown único com:
 
-- **Score 0-100** + nível de blindagem (Crítico → Blindado)
-- **Mapa de superfícies de ataque** (entry points, trust boundaries)
-- **Attack chains** (mínimo 3 cadeias de exploração)
-- **Resumo executivo** (cliente) + **Resumo técnico** (devs)
-- **Achados detalhados** com severidade, ficheiro:linha, código vulnerável, exploração, **fix copy-paste**, confidence
-- **Plano de correção em 4 fases** (Críticos agora → Hardening no fim)
-- **Checklist pré-produção**
+- 🏆 **Score 0-100** + nível de blindagem (Crítico → Blindado)
+- 🗺️ **Mapa de superfícies de ataque** (entry points, trust boundaries)
+- 🔗 **Attack chains** (mínimo 3 cadeias de exploração)
+- 📋 **Resumo executivo** (cliente) + **Resumo técnico** (devs)
+- 🔬 **Achados detalhados** com severidade, ficheiro:linha, código vulnerável, exploração, **fix copy-paste**, confidence
+- 🛠️ **Plano de correção em 4 fases** (Críticos agora → Hardening no fim)
+- ✅ **Checklist pré-produção**
 
-Ver exemplos reais:
+📂 Ver exemplos reais:
 - [Node.js / Express](examples/audit-example-node.md)
 - [PHP / Laravel](examples/audit-example-php-laravel.md)
 - [Python / Django](examples/audit-example-python-django.md)
 - [Mobile / Flutter](examples/audit-example-mobile-flutter.md)
 - [Web3 / Solidity](examples/audit-example-web3-solidity.md)
 
-## Estrutura
+## 📁 Estrutura
 
 ```
 seguranca/
@@ -166,64 +166,64 @@ seguranca/
 └── .github/                  ← CI workflows + issue/PR templates
 ```
 
-## Atualizar
+## 🔄 Atualizar
 
 ```bash
 cd ~/.claude/skills/seguranca && git pull
 ```
 
-## Tom
+## 🎯 Tom
 
 > *"Aqui qualquer um corre código no teu server. Mau, mas o fix são 3 linhas — vamos a isso."*
 
 Direto, prestável, honesto. Sem alarmismo teatral. Cada achado tem fix copy-paste. Severidade conservadora — falsos positivos minam confiança.
 
-## Quem é para
+## 👥 Quem é para
 
-- **Developers** que usam Claude Code e querem auditar o próprio código antes do deploy
-- **Tech leads** a fazer security review pré-merge dentro do Claude Code
-- **Equipas** que adotaram Claude Code como agente principal e querem segurança como capacidade nativa
+- 👨‍💻 **Developers** que usam Claude Code e querem auditar o próprio código antes do deploy
+- 🧑‍🚀 **Tech leads** a fazer security review pré-merge dentro do Claude Code
+- 🏢 **Equipas** que adotaram Claude Code como agente principal e querem segurança como capacidade nativa
 
-## Quem **não** é para
+## 🚫 Quem **não** é para
 
-- Pentesting de sistemas de terceiros sem autorização
-- Compliance auditing formal (usar ferramentas dedicadas)
-- Resposta a incidente / forense (usar SIEM)
-- Quem **não** usa Claude Code (esta skill é específica do Claude Code; para outras IAs, faz fork do repo e adapta)
+- ❌ Pentesting de sistemas de terceiros sem autorização
+- ❌ Compliance auditing formal (usar ferramentas dedicadas)
+- ❌ Resposta a incidente / forense (usar SIEM)
+- ❌ Quem **não** usa Claude Code (esta skill é específica do Claude Code; para outras IAs, faz fork do repo e adapta)
 
-## Cobertura OWASP
+## 🏛️ Cobertura OWASP
 
 | OWASP | Cobertura |
 |---|---|
-| OWASP Top 10 (Web 2021) | 10/10 |
-| OWASP API Security Top 10 (2023) | 10/10 |
-| OWASP Top 10 LLM (2025) | via [`outras-areas/llm-agent-security.md`](outras-areas/llm-agent-security.md) + [`outras-areas/ml-ai-security.md`](outras-areas/ml-ai-security.md) |
-| OWASP MASVS (Mobile) | track mobile completo |
-| OWASP Top 10 IoT | via [`outras-areas/iot-embedded.md`](outras-areas/iot-embedded.md) |
+| 🌐 OWASP Top 10 (Web 2021) | 10/10 |
+| 🔌 OWASP API Security Top 10 (2023) | 10/10 |
+| 🤖 OWASP Top 10 LLM (2025) | via [`outras-areas/llm-agent-security.md`](outras-areas/llm-agent-security.md) + [`outras-areas/ml-ai-security.md`](outras-areas/ml-ai-security.md) |
+| 📱 OWASP MASVS (Mobile) | track mobile completo |
+| 📡 OWASP Top 10 IoT | via [`outras-areas/iot-embedded.md`](outras-areas/iot-embedded.md) |
 
-## Versão
+## 🏷️ Versão
 
 **v1.0.0** — Release inicial pública. Skill nativa Claude Code com 24 análises universais, 18 linguagens, 34 frameworks, track mobile (MASVS), desktop (Electron/Tauri/Wails), browser extensions (MV3), 21 áreas especializadas (incluindo LLM agents, service mesh, DNS, email infra, multi-tenant SaaS, WebAssembly, PWA, games, post-quantum crypto), self-review pass, confidence scoring e 5 examples reais. 155 ficheiros .md.
 
-Ver [CHANGELOG.md](CHANGELOG.md) para detalhes.
+📅 Ver [CHANGELOG.md](CHANGELOG.md) para detalhes.
 
-## Como contribuir
+## 🤝 Como contribuir
 
 Contribuições são bem-vindas:
 
-- **Reportar bugs ou falsos positivos** — abrir issue
-- **Sugerir nova categoria/framework/linguagem** — abrir issue com proposta
-- **Pull requests** — ver [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Reportar vulnerabilidades** na própria skill — ver [SECURITY.md](SECURITY.md)
-- **Star o repo** — ajuda outros developers Claude Code a descobrir
+- 🐛 **Reportar bugs ou falsos positivos** — abrir issue
+- 💡 **Sugerir nova categoria/framework/linguagem** — abrir issue com proposta
+- 🔧 **Pull requests** — ver [CONTRIBUTING.md](CONTRIBUTING.md)
+- 🔒 **Reportar vulnerabilidades** na própria skill — ver [SECURITY.md](SECURITY.md)
+- ⭐ **Star o repo** — ajuda outros developers Claude Code a descobrir
 
-## Autor
+## 👤 Autor
 
 **António Lopes**
-GitHub: [@antoniocostalopes](https://github.com/antoniocostalopes)
+🐙 GitHub: [@antoniocostalopes](https://github.com/antoniocostalopes)
 
-## Licença
+## 📜 Licença
 
 **MIT** — ver [LICENSE](LICENSE). Copyright © 2026 António Lopes.
 
-Uso destinado a **auditoria defensiva pré-entrega** de código próprio ou autorizado. Não usar para testar sistemas de terceiros sem autorização.
+⚖️ Uso destinado a **auditoria defensiva pré-entrega** de código próprio ou autorizado. Não usar para testar sistemas de terceiros sem autorização.
