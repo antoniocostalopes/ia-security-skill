@@ -178,13 +178,13 @@ cd ~/.claude/skills/seguranca && git pull
 
 Direto, prestável, honesto. Sem alarmismo teatral. Cada achado tem fix copy-paste. Severidade conservadora — falsos positivos minam confiança.
 
-## 👥 Quem é para
+## 👥 Para quem é
 
 - 👨‍💻 **Developers** que usam Claude Code e querem auditar o próprio código antes do deploy
 - 🧑‍🚀 **Tech leads** a fazer security review pré-merge dentro do Claude Code
 - 🏢 **Equipas** que adotaram Claude Code como agente principal e querem segurança como capacidade nativa
 
-## 🚫 Quem **não** é para
+## 🚫 Para quem **não** é
 
 - ❌ Pentesting de sistemas de terceiros sem autorização
 - ❌ Compliance auditing formal (usar ferramentas dedicadas)
