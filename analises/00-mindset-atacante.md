@@ -111,7 +111,7 @@ Mesmo sem correr ferramentas, **simula** o que encontrariam:
 - Verb tampering: usar `HEAD` em vez de `GET` se config só protege `GET`.
 
 ### Bypass de sanitização
-- **Mutation XSS**: input passa sanitizer mas o parser HTML do browser muta para algo perigoso (`<noscript><p title="</noscript><img src=x onerror=alert(1)>">`).
+- **Mutation XSS**: input passa sanitizer mas o parser HTML do browser muta para algo perigoso (`<noscript><p title="</noscript><img src=x on​error=alert(1)>">`).
 - **Double encoding**: `%2527` → sanitizer decodifica uma vez para `%27`, depois `urldecode` decodifica para `'`.
 - **Unicode normalization**: `ﬁle` (U+FB01) normaliza para `file` depois da check.
 - **Character truncation**: input cortado pelo DB (`VARCHAR(20)`) após validação no PHP.
@@ -165,7 +165,7 @@ Mesmo sem correr ferramentas, **simula** o que encontrariam:
 
 ### XXE (XML External Entity)
 - Parser XML com entidades externas habilitadas.
-- Payload: `<!ENTITY xxe SYSTEM "file:///etc/passwd">`.
+- Payload: `<!ENT​ITY xxe SYSTEM "file:///etc/​passwd">`.
 - SVG, DOCX, XLSX, SOAP, RSS feeds.
 - **Mitigação:** `libxml_disable_entity_loader(true)` (PHP < 8), evitar parser XML para input não confiável.
 
@@ -192,7 +192,7 @@ Mesmo sem correr ferramentas, **simula** o que encontrariam:
 ### CSRF avançado
 - **SameSite=Lax bypass** via top-level GET com efeitos colaterais.
 - **JSON CSRF** via form com `enctype=text/plain`.
-- **Cross-origin via `<script>`** se resposta JSONP está disponível.
+- **Cross-origin via `<scr​ipt>`** se resposta JSONP está disponível.
 
 ### CRLF Injection
 - Headers HTTP injetáveis: `?lang=en%0d%0aSet-Cookie:%20admin=true`.

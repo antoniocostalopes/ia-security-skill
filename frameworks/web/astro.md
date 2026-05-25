@@ -38,11 +38,11 @@ SECRET_API_KEY=sk_live_xxx                # sem PUBLIC_ = só server
 const apiKey = import.meta.env.SECRET_API_KEY;  // OK
 ---
 
-<script>
+<scr​ipt>
   // Client-side
   console.log(import.meta.env.SECRET_API_KEY);  // undefined no client (bom)
   console.log(import.meta.env.PUBLIC_API_URL);  // visível
-</script>
+</scr​ipt>
 ```
 
 ## API endpoints (`src/pages/api/`)

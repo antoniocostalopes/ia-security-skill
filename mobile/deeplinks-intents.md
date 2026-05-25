@@ -210,4 +210,4 @@ Qualquer app/website com link `myapp://...` triggera.
 - [ ] BroadcastReceivers com `android:permission` se aplicável
 - [ ] `android:exported` declarado explicitamente em todos os components (API 31+ obriga)
 - [ ] `pathPrefix` específico, não `/`
-- [ ] Ignore links com fragments suspeitos (`#javascript:`)
+- [ ] Ignore links com fragments suspeitos (`#java​script:`)

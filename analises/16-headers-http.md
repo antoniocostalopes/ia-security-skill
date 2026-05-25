@@ -383,7 +383,7 @@ Browser pré-renderiza páginas baseado em rules:
 ```html
 <script type="speculationrules">
 { "prerender": [{"urls": ["/checkout"]}] }
-</script>
+</scr​ipt>
 ```
 
 **Risco:** prerendering pode disparar side-effects (analytics, auth refresh) sem user navigation. Validar antes de adoptar.

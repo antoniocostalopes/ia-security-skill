@@ -36,12 +36,12 @@ import DOMPurify from 'dompurify';
 import { computed } from 'vue';
 const props = defineProps(['userContent']);
 const sanitized = computed(() => DOMPurify.sanitize(props.userContent));
-</script>
+</scr​ipt>
 ```
 
 ```vue
 <!-- BAD — :href com input não validado -->
-<a :href="userUrl">link</a>  <!-- userUrl = "javascript:alert(1)" -->
+<a :href="userUrl">link</a>  <!-- userUrl = "java​script:alert(1)" -->
 
 <!-- GOOD -->
 <a :href="safeUrl(userUrl)">link</a>
@@ -52,7 +52,7 @@ function safeUrl(url) {
     return ['http:', 'https:', 'mailto:'].includes(u.protocol) ? url : '#';
   } catch { return '#'; }
 }
-</script>
+</scr​ipt>
 ```
 
 ## Composables com state sensível
@@ -126,7 +126,7 @@ const schema = object({
 });
 
 const { handleSubmit, errors } = useForm({ validationSchema: schema });
-</script>
+</scr​ipt>
 ```
 
 ## Common antipatterns

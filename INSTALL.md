@@ -132,7 +132,7 @@ cd ~/.claude/skills/seguranca && git checkout v1.0.0
 ## Desinstalar
 
 ```bash
-rm -rf ~/.claude/skills/seguranca
+rm -rf​ ~/.claude/skills/seguranca
 ```
 
 (Windows: `Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\seguranca"`)

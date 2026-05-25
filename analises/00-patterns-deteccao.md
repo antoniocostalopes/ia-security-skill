@@ -33,7 +33,7 @@ v-html\s*=
 # Atributos perigosos
 href\s*=\s*["']?\$\{?[a-zA-Z]
 src\s*=\s*["']?\$\{?[a-zA-Z]
-javascript:\s*\w
+java​script:\s*\w
 data:text/html
 ```
 

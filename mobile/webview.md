@@ -168,7 +168,7 @@ userController.add(JsBridge(), name: "appBridge")
 - Se WebView só mostra HTML estático local, JS desnecessário.
 
 ### `loadUrl(userInput)` direto
-- Open redirect, file:// access, javascript: scheme.
+- Open redirect, file:// access, java​script: scheme.
 
 ### `addJavascriptInterface` sem `@JavascriptInterface` annotation (API < 17)
 - Reflection RCE clássico (CVE-2012-6636).

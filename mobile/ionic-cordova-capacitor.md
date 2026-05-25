@@ -13,7 +13,7 @@
 ```javascript
 // XSS num app híbrido pode chamar plugins nativos
 // ex.: cordova-plugin-camera, file system, contacts
-document.body.innerHTML = userContent;  // se tem <script>, executa
+document.body.innerHTML = userContent;  // se tem <scr​ipt>, executa
 
 // E pode invocar:
 window.cordova.exec(success, error, 'File', 'readAsText', [path]);

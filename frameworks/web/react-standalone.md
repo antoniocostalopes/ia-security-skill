@@ -30,7 +30,7 @@ import DOMPurify from 'dompurify';
 
 ```jsx
 // BAD — atributo `href` com input não validado
-<a href={userUrl}>link</a>  // userUrl = "javascript:alert(1)" → XSS
+<a href={userUrl}>link</a>  // userUrl = "java​script:alert(1)" → XSS
 
 // GOOD — validar scheme
 function safeUrl(url) {

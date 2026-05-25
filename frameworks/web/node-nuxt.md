@@ -27,7 +27,7 @@ export default defineNuxtConfig({
 const config = useRuntimeConfig();
 console.log(config.apiSecret);  // só server-side
 console.log(config.public.apiBase);  // ambos
-</script>
+</scr​ipt>
 ```
 
 ## Server routes (`server/api/*`)

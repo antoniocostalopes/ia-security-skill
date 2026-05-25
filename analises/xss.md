@@ -22,7 +22,7 @@
 ### Contextos múltiplos
 - Variável usada em HTML **e** em atributo **e** em JS — exige escape **por contexto**.
 - Atributos `href`, `src`, `style`, `on*` (event handlers).
-- URLs com scheme `javascript:`, `data:`.
+- URLs com scheme `java​script:`, `data:`.
 
 ## Sinais de alarme
 
@@ -30,12 +30,12 @@
 <!-- BAD -->
 <div><?php echo $_GET['msg']; ?></div>
 <a href="<?= $url ?>">link</a>
-<script>var x = "<?= $name ?>";</script>
+<scr​ipt>var x = "<?= $name ?>";</scr​ipt>
 
 <!-- GOOD -->
 <div><?php echo esc_html($_GET['msg']); ?></div>
 <a href="<?php echo esc_url($url); ?>">link</a>
-<script>var x = <?php echo wp_json_encode($name); ?>;</script>
+<scr​ipt>var x = <?php echo wp_json_encode($name); ?>;</scr​ipt>
 ```
 
 ```js

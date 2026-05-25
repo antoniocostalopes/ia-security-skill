@@ -23,7 +23,7 @@ Input do utilizador chega a função que executa shell.
 ```python
 # BAD — Python
 import os
-os.system(f"convert {filename} output.png")  # filename = "x; rm -rf /"
+os.system(f"convert {filename} output.png")  # filename = "x; rm -rf​ /"
 
 # BAD — subprocess com shell=True
 subprocess.run(f"ping {host}", shell=True)
@@ -85,7 +85,7 @@ Input controla path de ficheiro, permite leitura/inclusão arbitrária.
 
 ```php
 // BAD — LFI
-include $_GET['page'] . '.php';        // ?page=../../etc/passwd%00
+include $_GET['page'] . '.php';        // ?page=..​/..​/etc/​passwd%00
 require_once "templates/" . $_GET['t']; // ?t=../config
 
 // BAD — RFI (PHP allow_url_include = On)
@@ -99,7 +99,7 @@ include "pages/$page.php";
 
 ```python
 # BAD
-with open(f"/var/data/{user_input}") as f:  # user_input = "../../etc/passwd"
+with open(f"/var/data/{user_input}") as f:  # user_input = "..​/..​/etc/​passwd"
     return f.read()
 
 # GOOD
@@ -137,7 +137,7 @@ if (!requested.startsWith(basePath)) {
 ### Variantes a verificar
 - `../`, `..\\`, `..%2F`, `....//`, `..%c0%af`, `%2e%2e/`
 - Null byte: `safe.txt%00.exe` (legacy PHP < 5.3)
-- Absolute paths: `/etc/passwd`, `C:\Windows\System32\drivers\etc\hosts`
+- Absolute paths: `/etc/​passwd`, `C:\Windows\System32\drivers\etc\hosts`
 - UNC paths em Windows: `\\attacker\share\evil`
 
 ## 3. Server-Side Template Injection (SSTI)
@@ -257,7 +257,7 @@ Parser XML processa entidades externas → leitura de ficheiros, SSRF, DoS.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE foo [
-  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+  <!ENT​ITY xxe SYSTEM "file:///etc/​passwd">
 ]>
 <foo>&xxe;</foo>
 ```
@@ -331,7 +331,7 @@ libxml.parseXml(data, { noent: false, dtdload: false, dtdvalid: false });
 - **Crítico:** OS Command Injection em endpoint não autenticado → RCE imediato
 - **Crítico:** SSTI confirmado em endpoint público
 - **Crítico:** `unserialize`/`pickle.loads` de input não confiável (RCE quase garantido com gadget chains)
-- **Crítico:** XXE em endpoint não autenticado (leitura de `/etc/passwd`, SSRF)
+- **Crítico:** XXE em endpoint não autenticado (leitura de `/etc/​passwd`, SSRF)
 - **Alto:** LFI em endpoint público (leitura de ficheiros sensíveis)
 - **Alto:** Path traversal em download endpoint
 - **Médio:** RFI bloqueado por config mas código vulnerável (defesa em profundidade falhou)

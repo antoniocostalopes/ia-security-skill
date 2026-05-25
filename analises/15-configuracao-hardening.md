@@ -24,7 +24,7 @@
 - `allow_url_fopen = On` desnecessário (facilita SSRF)
 - `allow_url_include = On` (CRÍTICO — RFI)
 - `enable_dl = On` (carrega extensões dinamicamente)
-- `open_basedir` ausente (PHP pode ler `/etc/passwd`)
+- `open_basedir` ausente (PHP pode ler `/etc/​passwd`)
 - `disable_functions` permissivo (`exec`, `shell_exec`, `system`, `passthru`, `proc_open`, `eval` deviam estar desativadas se não usadas)
 - `session.cookie_secure = 0`
 - `session.cookie_httponly = 0`

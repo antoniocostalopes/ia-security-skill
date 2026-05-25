@@ -18,7 +18,7 @@
 - Falta de `sanitize_file_name()` / `basename()`.
 
 ### Polyglots e SVG
-- SVG aceito sem sanitização (pode conter `<script>` → XSS).
+- SVG aceito sem sanitização (pode conter `<scr​ipt>` → XSS).
 - HTML/XML aceito como "imagem".
 - Polyglot GIF89a + PHP.
 
@@ -121,7 +121,7 @@ location ~* /uploads/.*\.(php|phtml|phar|pl|py|jsp)$ {
 
 ## Severidade típica
 - Upload de PHP com execução: **Crítico** (RCE)
-- SVG com `<script>` armazenado: **Crítico** (stored XSS)
+- SVG com `<scr​ipt>` armazenado: **Crítico** (stored XSS)
 - Path traversal em nome: **Crítico**
 - Validação só por extensão: **Alto**
 - Sem limite de tamanho: **Médio**

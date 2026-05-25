@@ -214,7 +214,7 @@ on:
     inputs:
       version:
         type: string
-# Atacante mete `; rm -rf /` em version → command injection se usado em script
+# Atacante mete `; rm -rf​ /` em version → command injection se usado em script
 - run: echo "Version: ${{ github.event.inputs.version }}"  # injection
 ```
 

@@ -162,7 +162,7 @@ Padrão recorrente: **input do user concatenado em SQL** (SQLi clássico em 2 en
 ### Vetor 1 — Roubo total da base de dados (Crítico)
 - **Encadeia:** C1 (SQLi em login) + C2 (SQLi em get user)
 - **Passos:**
-  1. Atacante envia `email=' UNION SELECT password,1,1 FROM users--`
+  1. Atacante envia `email='​ UNION​ SELECT password,1,1 FROM us​ers--`
   2. Recebe lista de password hashes
   3. Mas como passwords são **plaintext** (C3), nem precisa quebrar hashes
 - **Resultado:** todas as credenciais comprometidas
@@ -177,10 +177,10 @@ Padrão recorrente: **input do user concatenado em SQL** (SQLi clássico em 2 en
 - **Resultado:** privilege escalation
 - **Probabilidade:** Alta · **Impacto:** Crítico
 
-### Vetor 3 — Ler /etc/passwd (Alto)
+### Vetor 3 — Ler /etc/​passwd (Alto)
 - **Encadeia:** A1 (path traversal em avatar)
 - **Passos:**
-  1. GET /users/1/avatar?file=../../../etc/passwd
+  1. GET /users/1/avatar?file=..​/..​/..​/etc/​passwd
 - **Resultado:** leitura arbitrária de ficheiros do servidor
 - **Probabilidade:** Alta · **Impacto:** Alto
 
@@ -199,8 +199,8 @@ Padrão recorrente: **input do user concatenado em SQL** (SQLi clássico em 2 en
     `SELECT * FROM users WHERE email = '${email}'`
   );
   ```
-- **Explicação:** Concatenação direta de input do utilizador em query SQL. Atacante envia `email=' OR 1=1--` para bypass auth, ou `' UNION SELECT...` para extrair dados.
-- **Exploração:** `POST /login {"email": "' OR 1=1 LIMIT 1--", "password": "anything"}` → autentica como primeiro user.
+- **Explicação:** Concatenação direta de input do utilizador em query SQL. Atacante envia `email=' OR​ 1=1--` para bypass auth, ou `'​ UNION​ SELECT...` para extrair dados.
+- **Exploração:** `POST /login {"email": "' OR​ 1=1 LIMIT 1--", "password": "anything"}` → autentica como primeiro user.
 - **Correção:**
   ```javascript
   const [rows] = await db.execute(
@@ -217,7 +217,7 @@ Padrão recorrente: **input do user concatenado em SQL** (SQLi clássico em 2 en
   await db.query(`SELECT * FROM users WHERE id = ${req.params.id}`);
   ```
 - **Explicação:** `req.params.id` é string, atacante pode meter SQL completo.
-- **Exploração:** `GET /users/1 UNION SELECT password,1,1,1 FROM users` → dump.
+- **Exploração:** `GET /users/1 UNION​ SELECT password,1,1,1 FROM users` → dump.
 - **Correção:**
   ```javascript
   const id = parseInt(req.params.id, 10);
@@ -307,7 +307,7 @@ Padrão recorrente: **input do user concatenado em SQL** (SQLi clássico em 2 en
     res.sendFile(`/var/uploads/${file}`);
   });
   ```
-- **Explicação:** `?file=../../../etc/passwd` lê ficheiros arbitrários.
+- **Explicação:** `?file=..​/..​/..​/etc/​passwd` lê ficheiros arbitrários.
 - **Correção:**
   ```javascript
   const path = require('path');

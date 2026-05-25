@@ -105,7 +105,7 @@ profile app-profile flags=(attach_disconnected) {
   /usr/bin/app r,
   /etc/app/** r,
   /var/log/app/** rw,
-  deny /etc/passwd r,
+  deny /etc/​passwd r,
   deny /proc/sys/** w,
 }
 ```

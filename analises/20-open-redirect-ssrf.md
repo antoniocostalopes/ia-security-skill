@@ -65,8 +65,8 @@ header('Location: ' . $url);
 - `/\evil.tld` (alguns parsers tratam como `evil.tld`)
 - `https://safe.tld@evil.tld` (basic auth — alguns redirect handlers usam o `@`)
 - `https://safe.tld.evil.tld` (subdomain spoofing se validação for `endsWith`)
-- `javascript:alert(1)` (XSS via `Location`)
-- `data:text/html,<script>...</script>`
+- `java​script:alert(1)` (XSS via `Location`)
+- `data:text/html,<scr​ipt>...</scr​ipt>`
 
 ### Validação correta
 ```python
@@ -102,7 +102,7 @@ Aplicação faz request a URL controlada pelo utilizador → atacante força req
 - **Azure metadata**: `http://169.254.169.254/metadata/identity/oauth2/token`
 - **Redes internas**: `127.0.0.1:6379` (Redis), `127.0.0.1:11211` (Memcached), `127.0.0.1:9200` (Elasticsearch)
 - **Serviços admin**: `http://internal-admin.local`, `http://10.0.0.1`
-- **Schemes alternativos**: `file:///etc/passwd`, `gopher://`, `dict://`, `ftp://`
+- **Schemes alternativos**: `file:///etc/​passwd`, `gopher://`, `dict://`, `ftp://`
 
 ### Defesa correta (allowlist + DNS rebinding mitigation)
 

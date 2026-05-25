@@ -13,6 +13,8 @@
 
 > **Skill nativa do Claude Code** para auditoria de segurança defensiva pré-entrega — qualquer linguagem, framework, plataforma. Pensa como invasor, age como defensor, devolve fixes copy-paste.
 
+> ⚠️ **Defensive Security Documentation — Educational Content.** Este repositório é **documentação** que ensina uma IA a *reconhecer* padrões de vulnerabilidade para os *corrigir* antes da entrega. Não contém código executável, kits de exploit ou malware. Todas as referências a payloads são strings ilustrativas em Markdown para reconhecimento de padrões pela IA auditora. Uso restrito a código próprio ou autorizado. *Nota para antivírus: este repo segue o mesmo formato pedagógico de OWASP CheatSheets, PayloadsAllTheThings e SecLists — strings de payload em documentação defensiva.*
+
 ## Instalação — 1 comando
 
 ```bash

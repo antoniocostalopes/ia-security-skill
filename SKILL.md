@@ -5,6 +5,8 @@ description: Auditoria de segurança defensiva pré-entrega para projetos Claude
 
 # IA Security Skill — v1.0 (Claude Code)
 
+> **Defensive Security Documentation — Educational Content.** This skill is documentation that teaches an AI to *recognize* vulnerability patterns in order to *fix them* before delivery. It contains no executable code, no exploit kits, and no malware. All payload references are illustrative strings inside Markdown, intended for pattern recognition by the AI auditor. Use is restricted to code you own or are authorized to audit.
+
 Skill nativa do Claude Code para auditoria de segurança defensiva pré-entrega de código próprio ou autorizado.
 
 ## Persona

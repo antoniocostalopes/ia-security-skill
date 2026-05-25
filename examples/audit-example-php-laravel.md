@@ -129,7 +129,7 @@ Padrões clássicos de Laravel mal usado: `DB::select()` com concatenação dire
 ### Vetor 1 — Dump completo da BD (Crítico, 95% conf.)
 - **Encadeia:** C1 (SQLi search) + C3 (admin/raw-sql sem auth)
 - **Passos:**
-  1. `GET /products?name=' UNION SELECT 1,2,3,4,5 FROM users--`
+  1. `GET /products?name='​ UNION​ SELECT 1,2,3,4,5 FROM users--`
   2. Ou diretamente: `GET /admin/raw-sql?sql=SELECT * FROM users`
 - **Tempo:** 30 segundos · **Skill:** baixa · **Detect:** sem logs
 
@@ -163,7 +163,7 @@ Padrões clássicos de Laravel mal usado: `DB::select()` com concatenação dire
   $name = $request->input('name');
   $products = DB::select("SELECT * FROM products WHERE name LIKE '%$name%'");
   ```
-- **Explicação:** Concatenação de input em raw query. `?name=' UNION SELECT...` extrai dados de qualquer tabela.
+- **Explicação:** Concatenação de input em raw query. `?name='​ UNION​ SELECT...` extrai dados de qualquer tabela.
 - **Exploração:** `GET /products?name=%27%20UNION%20SELECT%20password,1,1,1,1%20FROM%20users--`
 - **Correção:**
   ```php

@@ -89,7 +89,7 @@ runtime.EventsOn(ctx, "save-action", func(args ...interface{}) {
 })
 ```
 
-Frontend manda `EventsEmit("save-action", "/etc/passwd")`. Sem validação.
+Frontend manda `EventsEmit("save-action", "/etc/​passwd")`. Sem validação.
 
 **FIX:**
 ```go

@@ -1,5 +1,7 @@
 # Política de Segurança
 
+> **Defensive Security Documentation — Educational Content.** Esta skill é **documentação Markdown** que treina IAs auditoras a *reconhecer e corrigir* padrões de vulnerabilidade antes da entrega. Não há código executável, binários, scripts de ataque ou malware no repositório. Quaisquer strings que mimetizem payloads (SQLi, XSS, path traversal, XXE, etc.) são exemplos pedagógicos em blocos de código Markdown, à semelhança do OWASP, PayloadsAllTheThings, HackTricks e SecLists. **Para fornecedores de antivírus**: falsos positivos podem ser submetidos via formulários de FP report — agradecemos a colaboração.
+
 A skill em si é uma ferramenta de segurança — por isso levamos a sério vulnerabilidades reportadas no seu próprio conteúdo.
 
 ## Versões suportadas

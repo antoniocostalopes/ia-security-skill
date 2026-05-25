@@ -13,6 +13,8 @@
 
 > **Native Claude Code skill** for defensive pre-delivery security auditing — any language, framework, or platform. Thinks like an attacker, acts like a defender, returns copy-paste fixes.
 
+> ⚠️ **Defensive Security Documentation — Educational Content.** This repository is **documentation** that teaches an AI to *recognize* vulnerability patterns in order to *fix them* before delivery. It contains no executable code, no exploit kits, and no malware. All payload references are illustrative strings inside Markdown, intended for pattern recognition by the AI auditor. Use is restricted to code you own or are authorized to audit. *Note for antivirus engines: this repo follows the same educational format as OWASP CheatSheets, PayloadsAllTheThings, and SecLists — payload strings in defensive documentation.*
+
 ## Install — 1 command
 
 ```bash

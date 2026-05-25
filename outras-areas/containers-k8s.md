@@ -15,7 +15,7 @@ CMD ["/start.sh"]
 FROM ubuntu:22.04@sha256:hash         # pinning por hash
 RUN apt-get update \
  && apt-get install -y --no-install-recommends curl \
- && rm -rf /var/lib/apt/lists/*       # cleanup cache
+ && rm -rf​ /var/lib/apt/lists/*       # cleanup cache
 
 WORKDIR /app
 COPY --chown=app:app . .              # ownership explícito

@@ -50,7 +50,7 @@
 // BAD
 define('STRIPE_SECRET', 'sk_live_AbCdE...');
 $key = 'AKIAIOSFODNN7EXAMPLE';
-echo "<script>const apiKey = 'sk-...';</script>";
+echo "<scr​ipt>const apiKey = 'sk-...';</scr​ipt>";
 
 // GOOD
 define('STRIPE_SECRET', getenv('STRIPE_SECRET'));

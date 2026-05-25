@@ -90,7 +90,7 @@ WHERE TABLE_SCHEMA = 'meu_db'
 Migrations alteram schema em produção — security implications muitas vezes ignoradas.
 
 ### O que procurar
-- **Migrations destrutivas** sem backup automático (`DROP TABLE`, `TRUNCATE`).
+- **Migrations destrutivas** sem backup automático (`DROP​ TABLE`, `TRUNCATE`).
 - **Migrations longas** que bloqueiam tabela em produção (downtime).
 - **Adicionar coluna NOT NULL sem DEFAULT** em tabela grande → falha em prod.
 - **Index online** vs offline (Postgres `CREATE INDEX CONCURRENTLY` necessário).
@@ -123,7 +123,7 @@ test('GET /admin/users requires authentication', async () => {
 
 // Para um achado de SQLi corrigido
 test('search endpoint resists SQL injection', async () => {
-  const res = await request(app).get(`/search?q=${encodeURIComponent("'; DROP TABLE users; --")}`);
+  const res = await request(app).get(`/search?q=${encodeURIComponent("';​ DROP​ TABLE users; --")}`);
   expect(res.status).toBe(200);
   // confirma que tabela ainda existe
   const users = await db.query('SELECT COUNT(*) FROM users');

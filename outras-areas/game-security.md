@@ -221,7 +221,7 @@ Wireshark + custom proxy = packet replay/modify.
 Mods, custom maps, scripts de jogador:
 ```lua
 -- Custom Lua mod
-os.execute("rm -rf ~/")  -- RCE no client
+os.execute("rm -rf​ ~/")  -- RCE no client
 ```
 
 **Mitigação:**

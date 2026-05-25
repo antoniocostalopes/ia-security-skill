@@ -90,7 +90,7 @@ Settings em modo dev (DEBUG=True, ALLOWED_HOSTS=['*']). CsrfViewMiddleware comen
 ## 5. Attack Chains
 
 ### Vetor 1 — Roubo total BD (Crítico, 100%)
-- C1 (SQLi) + C4 (DEBUG=True): `?q=' UNION SELECT...` extrai tudo, e DEBUG mostra erros SQL para refinar payload.
+- C1 (SQLi) + C4 (DEBUG=True): `?q='​ UNION​ SELECT...` extrai tudo, e DEBUG mostra erros SQL para refinar payload.
 
 ### Vetor 2 — Privilege Escalation (Crítico, 95%)
 - C2 (mass assignment) + ausência de auth + CSRF disabled (C5)
@@ -111,7 +111,7 @@ Settings em modo dev (DEBUG=True, ALLOWED_HOSTS=['*']). CsrfViewMiddleware comen
   ```python
   c.execute(f"SELECT * FROM app_post WHERE title LIKE '%{q}%'")
   ```
-- **Exploração:** `GET /search?q=' UNION SELECT password,id,1 FROM auth_user--`
+- **Exploração:** `GET /search?q='​ UNION​ SELECT password,id,1 FROM auth_user--`
 - **Correção:**
   ```python
   from django.db.models import Q
@@ -162,7 +162,7 @@ Settings em modo dev (DEBUG=True, ALLOWED_HOSTS=['*']). CsrfViewMiddleware comen
   ```python
   with open(f'/var/uploads/{path}') as f:
   ```
-- **Exploração:** `?file=../../../etc/passwd` ou `?file=../../app/settings.py`
+- **Exploração:** `?file=..​/..​/..​/etc/​passwd` ou `?file=../../app/settings.py`
 - **Correção:**
   ```python
   import os

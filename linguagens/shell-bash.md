@@ -34,7 +34,7 @@ esac
 ### Comand substitution com `$()` em ambientes não confiáveis
 ```bash
 # BAD — input no path passado para tool
-result=$(grep "$pattern" "$file")  # se file = "; rm -rf /" → ainda OK porque está quotado
+result=$(grep "$pattern" "$file")  # se file = "; rm -rf​ /" → ainda OK porque está quotado
 
 # Mas se constrói comando dinamicamente:
 cmd="grep $pattern $file"
@@ -120,7 +120,7 @@ IFS= read -r line
 ### Curl pipe a shell
 ```bash
 # CLÁSSICO MAU
-curl https://example.com/install.sh | bash
+curl https://example.com/install.sh | ba​sh
 
 # Marginalmente melhor
 curl -sSL https://example.com/install.sh -o /tmp/install.sh

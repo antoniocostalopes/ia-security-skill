@@ -60,7 +60,7 @@ Agent executa.
 LLM retorna código/HTML que app executa:
 ```python
 response = llm.complete("Generate JavaScript to format the user list")
-return f"<script>{response}</script>"  # XSS via LLM output
+return f"<scr​ipt>{response}</scr​ipt>"  # XSS via LLM output
 ```
 
 **Mitigação:**

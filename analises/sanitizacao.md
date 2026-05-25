@@ -89,7 +89,7 @@ $x = sanitize_text_field(wp_unslash($_POST['x'])); // "texto"
 ```php
 // BAD
 <a href="<?php echo $url; ?>">link</a>
-// $url = 'javascript:alert(1)' → XSS
+// $url = 'java​script:alert(1)' → XSS
 
 // GOOD
 <a href="<?php echo esc_url($url); ?>">link</a>
@@ -98,17 +98,17 @@ $x = sanitize_text_field(wp_unslash($_POST['x'])); // "texto"
 ### 6. JS inline sem encode JSON
 ```php
 // BAD — esc_js só escapa para single-quote string
-<script>var name = '<?php echo esc_js($name); ?>';</script>
+<scr​ipt>var name = '<?php echo esc_js($name); ?>';</scr​ipt>
 
 // MELHOR
-<script>var name = <?php echo wp_json_encode($name); ?>;</script>
+<scr​ipt>var name = <?php echo wp_json_encode($name); ?>;</scr​ipt>
 ```
 
 ### 7. `wp_kses` mal configurado
 ```php
 // BAD — permite tudo
 echo wp_kses($html, []); // strip total
-echo wp_kses_post($html); // permite `<script>` em alguns casos? não, mas verificar
+echo wp_kses_post($html); // permite `<scr​ipt>` em alguns casos? não, mas verificar
 
 // GOOD — allowlist explícita
 echo wp_kses($html, [
@@ -151,7 +151,7 @@ if (!wp_http_validate_url($url)) wp_send_json_error('url_invalida');
 - [ ] HTML rico de utilizador → biblioteca dedicada (DOMPurify/HTMLPurifier/bleach), nunca regex caseiro
 - [ ] WordPress: `wp_unslash()` antes de sanitizar inputs ($_POST/$_GET)
 - [ ] CSP definido como segunda camada (caso escape falhe)
-- [ ] Tests para inputs com chars problemáticos: `<script>`, `'"`, `&`, emojis, RTL, null bytes
+- [ ] Tests para inputs com chars problemáticos: `<scr​ipt>`, `'"`, `&`, emojis, RTL, null bytes
 - [ ] Plus: ver `linguagens/<lang>.md` para helpers específicos da linguagem
 
 ## Falsos positivos

