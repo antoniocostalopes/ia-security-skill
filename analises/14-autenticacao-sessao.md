@@ -362,6 +362,6 @@ Atacante força user a logar como atacante (login CSRF). Mitigação: verificar 
 
 ### Cross-references federated
 
-- [`permissoes.md`](permissoes.md)
+- [`04-permissoes.md`](04-permissoes.md)
 - [`../outras-areas/multi-tenant-saas.md`](../outras-areas/multi-tenant-saas.md) — IdP por tenant
-- [`tokens.md`](tokens.md) — JWT storage
+- [`08-tokens.md`](08-tokens.md) — JWT storage

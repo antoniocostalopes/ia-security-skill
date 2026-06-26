@@ -1,0 +1,95 @@
+# Server-side injections — destilado de analises/19-injection-server-side.md
+# Categoria universal: Server-side injections · CWE-77/78/22/502
+rules:
+  - id: python-os-command-injection
+    languages: [python]
+    severity: ERROR
+    message: >
+      Execução de comando do SO com possível input — Command Injection.
+      Evita shell=True; passa argumentos como lista e valida a entrada.
+    metadata:
+      category: "Server-side injections"
+      cwe: "CWE-78"
+      confidence: high
+      source: analises/19-injection-server-side.md
+    patterns:
+      - pattern-either:
+          - pattern: os.system($X)
+          - pattern: os.popen($X)
+          - pattern: subprocess.$F(..., shell=True, ...)
+      - pattern-not: subprocess.$F([...], ...)
+
+  - id: php-command-execution
+    languages: [php]
+    severity: ERROR
+    message: >
+      Execução de comando do SO em PHP com input — Command Injection.
+      Usa escapeshellarg()/escapeshellcmd() ou evita exec de shell.
+    metadata:
+      category: "Server-side injections"
+      cwe: "CWE-78"
+      confidence: high
+      source: analises/19-injection-server-side.md
+    patterns:
+      - pattern-either:
+          - pattern: exec($X)
+          - pattern: shell_exec($X)
+          - pattern: system($X)
+          - pattern: passthru($X)
+      - pattern-not: exec(escapeshellarg(...))
+      - pattern-not: exec(escapeshellcmd(...))
+
+  - id: python-unsafe-deserialization
+    languages: [python]
+    severity: ERROR
+    message: >
+      Desserialização insegura — pode levar a RCE com input não confiável.
+      Usa yaml.safe_load(); evita pickle em dados externos.
+    metadata:
+      category: "Server-side injections"
+      cwe: "CWE-502"
+      confidence: high
+      source: analises/19-injection-server-side.md
+    patterns:
+      - pattern-either:
+          - pattern: pickle.loads(...)
+          - pattern: pickle.load(...)
+          - pattern: yaml.load($X)
+      - pattern-not: yaml.load($X, Loader=yaml.SafeLoader)
+      - pattern-not: yaml.load($X, Loader=yaml.CSafeLoader)
+
+  - id: python-eval-exec-input
+    languages: [python]
+    severity: ERROR
+    message: >
+      eval()/exec() sobre dados dinâmicos — execução de código arbitrário.
+      Remove eval/exec; usa ast.literal_eval() se precisares de parse seguro.
+    metadata:
+      category: "Server-side injections"
+      cwe: "CWE-95"
+      confidence: high
+      source: analises/19-injection-server-side.md
+    patterns:
+      - pattern-either:
+          - pattern: eval($X)
+          - pattern: exec($X)
+      - pattern-not: eval("...")
+      - pattern-not: exec("...")
+
+  - id: php-file-inclusion-input
+    languages: [php]
+    severity: ERROR
+    message: >
+      include/require com input do utilizador — LFI/RFI.
+      Usa allowlist de ficheiros; nunca incluas paths derivados de input.
+    metadata:
+      category: "Server-side injections"
+      cwe: "CWE-98"
+      confidence: high
+      source: analises/19-injection-server-side.md
+    patterns:
+      - pattern-either:
+          - pattern: include($_GET[...]);
+          - pattern: include($_POST[...]);
+          - pattern: require($_GET[...]);
+          - pattern: include($_REQUEST[...]);

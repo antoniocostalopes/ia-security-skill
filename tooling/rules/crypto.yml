@@ -1,0 +1,81 @@
+# Criptografia fraca — destilado de analises/13-criptografia.md
+# Categoria universal: Criptografia · CWE-327/328/330
+rules:
+  - id: python-weak-hash-for-passwords
+    languages: [python]
+    severity: WARNING
+    message: >
+      Hash criptograficamente fraco (MD5/SHA1). Para passwords usa bcrypt/argon2;
+      para integridade usa SHA-256+.
+    metadata:
+      category: "Criptografia"
+      cwe: "CWE-328"
+      confidence: medium
+      source: analises/13-criptografia.md
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: hashlib.sha1(...)
+
+  - id: python-insecure-random-for-secrets
+    languages: [python]
+    severity: WARNING
+    message: >
+      random do módulo `random` não é criptograficamente seguro. Para tokens,
+      OTPs ou IDs sensíveis usa o módulo `secrets`.
+    metadata:
+      category: "Criptografia"
+      cwe: "CWE-330"
+      confidence: medium
+      source: analises/13-criptografia.md
+    patterns:
+      - pattern-either:
+          - pattern: random.random()
+          - pattern: random.randint(...)
+          - pattern: random.choice(...)
+
+  - id: js-insecure-math-random-token
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      Math.random() não é seguro para gerar tokens/segredos. Usa
+      crypto.randomBytes() ou crypto.getRandomValues().
+    metadata:
+      category: "Criptografia"
+      cwe: "CWE-330"
+      confidence: medium
+      source: analises/13-criptografia.md
+    patterns:
+      - pattern: Math.random()
+
+  - id: php-weak-hash
+    languages: [php]
+    severity: WARNING
+    message: >
+      Hash fraco (MD5/SHA1) em PHP. Para passwords usa password_hash()
+      (bcrypt/argon2).
+    metadata:
+      category: "Criptografia"
+      cwe: "CWE-328"
+      confidence: medium
+      source: analises/13-criptografia.md
+    patterns:
+      - pattern-either:
+          - pattern: md5(...)
+          - pattern: sha1(...)
+
+  - id: java-weak-cipher-ecb
+    languages: [java]
+    severity: ERROR
+    message: >
+      Cifra com modo ECB ou algoritmo DES — quebrável. Usa AES em modo
+      GCM (autenticado) com IV aleatório.
+    metadata:
+      category: "Criptografia"
+      cwe: "CWE-327"
+      confidence: high
+      source: analises/13-criptografia.md
+    patterns:
+      - pattern-either:
+          - pattern: Cipher.getInstance("DES")
+          - pattern: Cipher.getInstance("...ECB...")

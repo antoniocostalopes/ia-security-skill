@@ -108,7 +108,7 @@ module.exports = router;
 # Relatório de Segurança — my-api
 
 **Data:** 2026-05-05
-**Auditor:** Skill de Segurança (António Lopes) v1.0.0
+**Auditor:** IA Security Skill v1.1.0 — por António Lopes
 **Stack:** Node.js + Express 4 + MySQL2 + JWT
 **Ficheiros analisados:** 4 (server.js, routes/auth.js, routes/users.js, db.js)
 **Linhas de código:** ~50

@@ -16,18 +16,18 @@ Categorias específicas — carregar **só as relevantes** ao tipo de projeto:
 
 | # | Ficheiro | Categoria | Carregar quando |
 |---|---|---|---|
-| 1 | `xss.md` | XSS | Output HTML/JS, templating, frontend |
-| 2 | `sql-injection.md` | SQL Injection | Acesso a base de dados (raw queries, ORMs com escape mode) |
-| 3 | `csrf.md` | CSRF | Endpoints autenticados que mutam estado (POST/PUT/DELETE) |
-| 4 | `permissoes.md` | Falhas de permissão | Há autenticação ou múltiplos roles |
-| 5 | `rest-api.md` | REST API insegura | API REST exposta |
-| 6 | `endpoints-publicos.md` | Endpoints públicos | Endpoints sem auth (signup, contact, etc.) |
-| 7 | `uploads.md` | Uploads perigosos | Aceita ficheiros do utilizador |
-| 8 | `tokens.md` | Vazamento de tokens | Lida com API keys, JWTs, secrets |
-| 9 | `exposicao-dados.md` | Exposição de dados | PII, dados de cartão, healthcare |
-| 10 | `query-builders-orm.md` | Query builders/ORMs | Usa Prisma, Eloquent, ActiveRecord, Sequelize, SQLAlchemy, JPA, etc. |
-| 11 | `sanitizacao.md` | Sanitização e escape | Aceita input do utilizador |
-| 12 | `webhooks-integracoes.md` | Webhooks/integrações | Recebe ou envia webhooks |
+| 1 | `01-xss.md` | XSS | Output HTML/JS, templating, frontend |
+| 2 | `02-sql-injection.md` | SQL Injection | Acesso a base de dados (raw queries, ORMs com escape mode) |
+| 3 | `03-csrf.md` | CSRF | Endpoints autenticados que mutam estado (POST/PUT/DELETE) |
+| 4 | `04-permissoes.md` | Falhas de permissão | Há autenticação ou múltiplos roles |
+| 5 | `05-rest-api.md` | REST API insegura | API REST exposta |
+| 6 | `06-endpoints-publicos.md` | Endpoints públicos | Endpoints sem auth (signup, contact, etc.) |
+| 7 | `07-uploads.md` | Uploads perigosos | Aceita ficheiros do utilizador |
+| 8 | `08-tokens.md` | Vazamento de tokens | Lida com API keys, JWTs, secrets |
+| 9 | `09-exposicao-dados.md` | Exposição de dados | PII, dados de cartão, healthcare |
+| 10 | `10-query-builders-orm.md` | Query builders/ORMs | Usa Prisma, Eloquent, ActiveRecord, Sequelize, SQLAlchemy, JPA, etc. |
+| 11 | `11-sanitizacao.md` | Sanitização e escape | Aceita input do utilizador |
+| 12 | `12-webhooks-integracoes.md` | Webhooks/integrações | Recebe ou envia webhooks |
 | 13 | `13-criptografia.md` | Criptografia | Encripta/desencripta, hash de passwords, signing |
 | 14 | `14-autenticacao-sessao.md` | Auth/sessão | Login, sessões, JWTs, OAuth |
 | 15 | `15-configuracao-hardening.md` | Configuração/hardening | **Sempre** (config files, env, secrets) |

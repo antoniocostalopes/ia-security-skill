@@ -48,7 +48,7 @@
 | Controlo | Módulo |
 |---|---|
 | MASVS-CODE-1: Apps usam software supply chain consciente | `analises/17-dependencias.md` |
-| MASVS-CODE-2: Apps validam input de fontes externas | `analises/sanitizacao.md`, `deeplinks-intents.md` |
+| MASVS-CODE-2: Apps validam input de fontes externas | `analises/11-sanitizacao.md`, `deeplinks-intents.md` |
 | MASVS-CODE-3: Sem código debug/test em release | `ios-native.md`, `android-native.md` |
 | MASVS-CODE-4: Código de terceiros (SDKs) verificado | `analises/17-dependencias.md` |
 

@@ -18,7 +18,7 @@ Aplica a IA Security Skill **apenas às alterações** do diff atual.
 **Auditoria:**
 - Foca **só nas linhas alteradas** + contexto imediato (±10 linhas)
 - Para cada ficheiro alterado, lê o ficheiro completo apenas se necessário para verificar fluxo (taint analysis, validação a montante, etc.)
-- Aplica workflow das 7 fases mas com scope reduzido às mudanças
+- Aplica o workflow de auditoria mas com scope reduzido às mudanças
 - Attack chains: prioritiza chains que **envolvam** código novo + código existente
 
 **Output:**

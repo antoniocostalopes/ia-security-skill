@@ -17,7 +17,7 @@ assignees: ''
 ## Categoria afetada
 
 Qual ficheiro da skill?
-- Ex.: `analises/sql-injection.md`, `frameworks/web/node-express.md`, `mobile/ios-native.md`
+- Ex.: `analises/02-sql-injection.md`, `frameworks/web/node-express.md`, `mobile/ios-native.md`
 
 ## Comportamento atual
 
@@ -35,7 +35,7 @@ O que **deveria** estar a fazer?
 
 1. IA usada: (Claude Code / Claude.ai / ChatGPT / Cursor / Copilot / Gemini / outro)
 2. Versão da IA / modelo: (ex.: Claude 3.5 Sonnet, GPT-4o)
-3. Versão da skill: (ex.: v1.0.0)
+3. Versão da skill: (ex.: v1.1.0)
 4. Como instalei: (git clone / copiar ficheiros / bundle)
 5. Comando/pergunta usada:
    ```

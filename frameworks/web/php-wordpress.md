@@ -65,7 +65,7 @@ register_rest_route('myplugin/v1', '/items/(?P<id>\d+)', [
 
 ## `$wpdb` (queries)
 
-Coberto em `analises/query-builders-orm.md`. Resumo:
+Coberto em `analises/10-query-builders-orm.md`. Resumo:
 - Sempre `$wpdb->prepare()` com placeholders.
 - `%s` (string com aspas auto), `%d` (int), `%f` (float), `%i` (identificador WP 6.2+).
 - `$wpdb->esc_like()` em `LIKE`.
@@ -112,7 +112,7 @@ function do_action() {
 ```
 
 ### `wp_ajax_*` vs `wp_ajax_nopriv_*`
-Coberto em `analises/endpoints-publicos.md`.
+Coberto em `analises/06-endpoints-publicos.md`.
 
 ## Common antipatterns
 
@@ -142,7 +142,7 @@ define('AUTH_KEY', 'put your unique phrase here');
 
 ### `/wp-json/wp/v2/users` exposto a anónimos
 - Enumeração de usernames → brute force focado.
-- Restringir via filtro (ver `analises/exposicao-dados.md`).
+- Restringir via filtro (ver `analises/09-exposicao-dados.md`).
 
 ### Plugins nulled
 - Praticamente garantido ter backdoor.

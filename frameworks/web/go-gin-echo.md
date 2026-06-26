@@ -123,7 +123,7 @@ func createUser(c *gin.Context) {
 
 ## ORM (GORM / sqlx / sqlc)
 
-Coberto em `analises/query-builders-orm.md` e `linguagens/go.md`.
+Coberto em `analises/10-query-builders-orm.md` e `linguagens/go.md`.
 
 ## Echo equivalente
 

@@ -8,7 +8,7 @@ A skill é **open source** sob licença MIT. Toda a contribuição construtiva �
 
 ### 🐛 Reportar bugs ou falsos positivos
 Abre uma **issue** no GitHub descrevendo:
-- Categoria afetada (ex.: `analises/sql-injection.md`)
+- Categoria afetada (ex.: `analises/02-sql-injection.md`)
 - Comportamento atual vs esperado
 - Exemplo de código onde a IA deu falso positivo / falso negativo
 - Versão do Claude Code (`claude --version`)

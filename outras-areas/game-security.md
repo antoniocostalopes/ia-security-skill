@@ -265,7 +265,7 @@ os.execute("rm -rf​ ~/")  -- RCE no client
 
 ## Cross-references
 
-- [`../analises/permissoes.md`](../analises/permissoes.md) — autorização base
+- [`../analises/04-permissoes.md`](../analises/04-permissoes.md) — autorização base
 - [`../analises/14-autenticacao-sessao.md`](../analises/14-autenticacao-sessao.md)
 - [`../analises/18-business-logic-race.md`](../analises/18-business-logic-race.md) — logic flaws
 - [`../analises/21-dos-resource-limits.md`](../analises/21-dos-resource-limits.md) — DDoS de game servers

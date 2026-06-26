@@ -119,7 +119,7 @@ wp_remote_post($url, ['sslverify' => true]);
 
 #### Credenciais
 - Mesma API key dev/staging/prod.
-- Credenciais commitadas (ver `tokens.md`).
+- Credenciais commitadas (ver `08-tokens.md`).
 - Tokens com escopo demasiado largo (admin quando bastava read).
 
 #### Rate limit / timeout

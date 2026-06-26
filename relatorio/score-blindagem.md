@@ -75,6 +75,22 @@ Para gerar a barra:
 - Cada bloco `█` = 5 pontos (20 blocos no total).
 - `n_blocos = round(score / 5)`.
 
+## Mapa de Postura (complementa o score)
+
+O score é um número; a **postura** é o mapa qualitativo por área (🟢 Seguro / 🟡 Menos seguro / 🔴 Inseguro / ⚪ N.A. / ⚫ Não verificado). Critérios completos e tabela em [`postura-matriz.md`](postura-matriz.md).
+
+Regra de validação de projeto completo (0 aos 100): enumerar **todas** as áreas aplicáveis e classificar **cada uma** — incluindo as seguras — não apenas penalizar as falhas. Um relatório que só lista problemas não prova que o resto foi verificado.
+
+**Coerência obrigatória entre score e postura:**
+
+| Score / Nível | Postura admissível |
+|---|---|
+| 90+ Blindado | **Nenhuma** área 🔴; 🟡 pontuais aceitáveis |
+| 76–89 Sólido | 🔴 só se forem Altos com fix simples; maioria 🟢 |
+| ≤75 | 🔴 presentes — refletem os Críticos/Altos |
+
+Se o número e o mapa não baterem certo, reconciliar antes de entregar.
+
 ## Exemplos
 
 | Achados | Cálculo | Score | Nível |

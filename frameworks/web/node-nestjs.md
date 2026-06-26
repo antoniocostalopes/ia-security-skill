@@ -84,7 +84,7 @@ adminUsers() { ... }
 
 ## TypeORM / Prisma queries
 
-Coberto em `analises/query-builders-orm.md`. Resumo NestJS:
+Coberto em `analises/10-query-builders-orm.md`. Resumo NestJS:
 
 ```typescript
 // TypeORM — usar QueryBuilder ou Repository

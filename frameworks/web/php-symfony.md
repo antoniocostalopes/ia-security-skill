@@ -59,7 +59,7 @@ class PostVoter extends Voter {
 
 ## Doctrine — queries
 
-Coberto em `analises/query-builders-orm.md`. Symfony usa Doctrine.
+Coberto em `analises/10-query-builders-orm.md`. Symfony usa Doctrine.
 
 ```php
 // BAD

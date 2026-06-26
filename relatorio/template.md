@@ -8,7 +8,7 @@
 # Relatório de Segurança — <NOME DO PROJETO>
 
 **Data:** <YYYY-MM-DD>
-**Auditor:** <IA / nome>
+**Auditor:** IA Security Skill v1.1.0 — por António Lopes ([@antoniocostalopes](https://github.com/antoniocostalopes/ia-security-skill))
 **Stack:** <PHP X.Y / WordPress X.Y / Node Z / etc.>
 **Ficheiros analisados:** <N>
 **Linhas de código:** <N> (aprox.)
@@ -33,6 +33,31 @@ Score: <N>/100
 | **Total** | **<N>** | | **-<S>** |
 
 > Cálculo: `100 - (Críticos×20 + Altos×10 + Médios×4 + Baixos×1)`, mínimo 0.
+
+---
+
+## 1B. Mapa de Postura — Seguro / Menos Seguro / Inseguro
+
+> Classifica **todas** as áreas aplicáveis, não só as problemáticas. Critérios em [`postura-matriz.md`](postura-matriz.md). O estado de cada área é o **pior** achado nela.
+
+```
+Cobertura: <N> áreas aplicáveis · <n> 🟢 · <n> 🟡 · <n> 🔴 · <n> ⚫ não verificadas
+```
+
+| Área | Estado | Evidência (ficheiro:linha) | Achados ligados |
+|---|---|---|---|
+| Autenticação / sessão | 🟢 Seguro | `auth/session.php:12` (sessão regenerada no login) | — |
+| Permissões / authz | 🔴 Inseguro | `api/orders.php:48` (sem verificação de owner) | C1, A3 |
+| SQL Injection | 🟢 Seguro | queries via prepared statements | — |
+| XSS | 🟡 Menos seguro | `views/profile.tpl:20` (escape inconsistente) | M2 |
+| Headers HTTP | 🟡 Menos seguro | falta CSP e HSTS | M4 |
+| Criptografia | 🟢 Seguro | bcrypt cost 12, sem MD5/SHA1 | — |
+| Uploads | ⚪ N.A. | projeto não aceita ficheiros | — |
+| Dependências | 🔴 Inseguro | `package.json` (2 CVEs altas) | A5 |
+| Logging / monitoring | ⚫ Não verificado | logs em serviço externo fechado | — |
+| ... | ... | ... | ... |
+
+> Listar **todas** as áreas verificadas. Áreas 🟢 demonstram o que está bem-feito e dão crédito honesto ao código. `N.A.` e `Não verificado` exigem motivo na coluna de evidência. **Coerência:** score 90+ não admite nenhuma área 🔴.
 
 ---
 
@@ -111,6 +136,7 @@ Baseado nos achados, estes são os vetores mais prováveis caso o código não s
 #### C1. <Título curto>
 - **Categoria:** <XSS / SQLi / CSRF / Permissões / REST / AJAX / Upload / Tokens / Exposição / $wpdb / Sanitização / Webhooks>
 - **CWE:** <CWE-XX> (opcional)
+- **Fonte:** <IA / Semgrep / CodeQL / secret-scan / combinação — ex: "Semgrep + IA">
 - **Localização:** `<ficheiro.php>:<linha>`
 - **Código vulnerável:**
   ```php
@@ -205,6 +231,25 @@ Resolve **Baixos** e estabelece processo.
 
 ---
 
+## 7B. Correções Aplicadas Nesta Sessão
+
+> Preencher **apenas** quando a auditoria correu em modo de remediação (`/blinda`). Em modo só-relatório (`/audita`), escrever "Não aplicável — modo só-relatório".
+
+| Achado | Ficheiro:linha | Estado | Commit/diff |
+|---|---|---|---|
+| C1 | `auth.php:42` | ✅ Aplicado e confirmado | <ref ou "working tree"> |
+| A3 | `api/orders.php:48` | ✅ Aplicado | — |
+| M2 | `views/profile.tpl:20` | ⏭️ Recusado pelo dev | — |
+| M4 | (headers) | ⚠️ Aplicado parcial — requer config de servidor | — |
+
+- **Aplicados:** <n> · **Recusados:** <n> · **Manuais/pendentes:** <n>
+- **Score após correções:** <N>/100 (antes: <N>/100)
+- **Postura após correções:** <n> 🟢 · <n> 🟡 · <n> 🔴
+
+> Cada fix aplicado foi mostrado como diff e confirmado pelo developer antes de tocar no ficheiro. Re-verificação feita após aplicar (ver Fase 8 do workflow).
+
+---
+
 ## 8. Checklist Final Antes de Produção
 
 > Anexar conteúdo de `relatorio/checklist-producao.md` aqui.
@@ -225,4 +270,9 @@ Resolve **Baixos** e estabelece processo.
 - Lista de ficheiros analisados.
 - Lista de ficheiros não analisados (com motivo).
 - Versões de dependências relevantes.
+- **Ferramentas corridas (Fase 1.5):** <Semgrep vX / CodeQL vX / gitleaks vX — ou "nenhuma: auditoria 100% IA"; indicar scanners indisponíveis ou não autorizados e o impacto na cobertura>.
+
+---
+
+> *Relatório gerado pela **IA Security Skill** v1.1.0 — auditoria de segurança defensiva pré-entrega para Claude Code. Criada por **António Lopes** · [github.com/antoniocostalopes/ia-security-skill](https://github.com/antoniocostalopes/ia-security-skill) · Licença MIT.*
 ````

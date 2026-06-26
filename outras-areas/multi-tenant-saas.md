@@ -252,9 +252,9 @@ test('cross-tenant access blocked', async () => {
 
 ## Cross-references
 
-- [`../analises/permissoes.md`](../analises/permissoes.md) — IDOR base
+- [`../analises/04-permissoes.md`](../analises/04-permissoes.md) — IDOR base
 - [`../analises/14-autenticacao-sessao.md`](../analises/14-autenticacao-sessao.md)
-- [`../analises/exposicao-dados.md`](../analises/exposicao-dados.md)
+- [`../analises/09-exposicao-dados.md`](../analises/09-exposicao-dados.md)
 - [`service-mesh.md`](service-mesh.md) — namespace per tenant
 - [`../analises/22-logging-monitoring.md`](../analises/22-logging-monitoring.md) — audit log
 

@@ -50,7 +50,7 @@
 ### Qualidade
 - [ ] Sem secrets/PII em exemplos
 - [ ] Sem TODOs/FIXMEs/placeholders deixados
-- [ ] Versão consistente (v1.0.0 ou superior)
+- [ ] Versão consistente (v1.1.0 ou superior)
 - [ ] Atualizei `CHANGELOG.md` se aplicável
 - [ ] Atualizei `README.md` se adiciono nova categoria/framework
 

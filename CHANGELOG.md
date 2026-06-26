@@ -3,6 +3,45 @@
 Todas as mudanças notáveis a esta skill são documentadas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/), versionamento [SemVer](https://semver.org/).
 
+## [1.1.0] — 2026-06-26
+
+**Validação completa de projeto (0-100) + remediação assistida.**
+
+### Adicionado
+
+- **Mapa de Postura de Segurança** — o relatório passa a classificar **todas** as áreas aplicáveis, não só as problemáticas: 🟢 Seguro · 🟡 Menos seguro · 🔴 Inseguro · ⚪ N.A. · ⚫ Não verificado. Dá crédito honesto ao que está bem-feito e prova cobertura, em vez de só listar falhas. Critérios em `relatorio/postura-matriz.md` (novo); secção 1B no template.
+- **Métrica de cobertura** — linha resumo `N áreas aplicáveis · n 🟢 · n 🟡 · n 🔴 · n ⚫` com regra anti-complacência (não há "Blindado" com áreas por verificar).
+- **Modo de remediação assistida (Fase 8)** — a skill passa a poder **aplicar** as correções, não só sugeri-las. Para cada achado (todas as severidades) mostra o diff, pede confirmação `Aplicar? (s/n)` e edita o working tree só após "sim" explícito; verifica o ficheiro após aplicar e regista tudo na secção 7B do relatório.
+- **Comando `/blinda`** — auditoria completa + remediação interativa numa só sessão (`/audita` mantém-se só-relatório).
+- **Secção 7B (Correções Aplicadas)** no template — log de aplicados/recusados/parciais, com score e postura antes/depois.
+
+### Alterado
+
+- Fase 6 do workflow agora inclui a classificação de postura e a reconciliação score↔postura.
+- `score-blindagem.md` ganha a tabela de coerência entre nível e postura admissível.
+- Índices de `commands/` e `relatorio/` e instruções de instalação atualizados para incluir `/blinda` e `postura-matriz.md`.
+
+### Camada de ferramentas (auditoria híbrida tool + IA)
+
+Nova `tooling/` que dá à skill uma camada determinística por baixo do raciocínio da IA — **opcional e com degradação graciosa** (sem os binários, a auditoria corre 100% IA como antes; sem dependência de skills externas, deteta os CLI diretamente):
+
+- **Fase 0 — Scoping** — clarifica alvo, profundidade, modo e autorização de ferramentas antes de auditar (só quando ambíguo).
+- **Fase 1.5 — Tooling sweep** — corre os scanners disponíveis (Semgrep / CodeQL / gitleaks-trufflehog) em modo read-only, parseia SARIF/JSON para candidatos com tag de proveniência `[tool:…]`.
+- **Fase 5 reforçada** — reconcilia candidatos de ferramentas com achados da IA: dedupe, confirmação cruzada sobe confiança, falsos positivos de SAST descartados pela IA com contexto.
+- **Integrações:** `tooling/semgrep-integration.md`, `tooling/codeql-integration.md`, `tooling/secret-scanning.md`, com mapeamento regra/CWE → categorias universais e severidade decidida pela skill (não copiada do scanner).
+- **Coluna "Fonte"** nos achados (IA / Semgrep / CodeQL / secret-scan / combinação) e anexo com as ferramentas corridas — mostra rigor e reprodutibilidade ao cliente.
+- **Pack de regras Semgrep próprio** (`tooling/rules/`) distilado dos catálogos — categorias core: `secrets`, `sqli`, `xss`, `injection`, `crypto` (php/python/js-ts/java/generic). Cada regra leva `metadata.category` (→ 24 universais), `cwe`, `confidence`, `source` (rastreabilidade ao catálogo) e `pattern-not` que codifica os falsos positivos conhecidos. Corre offline (`--config=./tooling/rules`).
+- **CI valida o pack** — novo job `semgrep-rules` em `.github/workflows/validate.yml` corre `semgrep --validate` em Linux (o Semgrep não corre em Windows nativo).
+- **Portabilidade cross-platform da camada de ferramentas** — escada de fallback OS-aware (binário nativo → Docker → saltar) para cada scanner, comandos adaptáveis à shell do host (PowerShell/bash) e paths do SO. Garante que a skill funciona em qualquer equipamento: o núcleo (auditoria + postura + remediação) é OS-independente e os scanners usam Docker onde o binário nativo não corre (ex: Semgrep em Windows).
+
+### Segurança (hardening da própria skill)
+
+Após self-vetting da skill (proveniência, contenção da nova capacidade de escrita, exfiltração):
+
+- **Frontmatter com proveniência** — `version`, `author`, `license`, `homepage` e bloco `metadata` com as permissões reais (file-read/write, sem rede, sem shell destrutivo). Skill passa a ser auto-verificável.
+- **Guardrails de contenção na Fase 8** — a remediação só escreve dentro da raiz do projeto e nunca toca em `.git/`, `.env*`, dotfiles de shell, `crontab` ou config de CI/CD (salvo achado nesses ficheiros com confirmação explícita).
+- **Cláusula anti-exfiltração** — offline-by-design: a skill nunca envia código, achados ou segredos para serviços externos; rede só com autorização explícita e sem incluir código do projeto.
+
 ## [1.0.0] — 2026-05-06
 
 **Release inicial pública.**

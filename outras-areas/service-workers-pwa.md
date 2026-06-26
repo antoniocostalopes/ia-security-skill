@@ -226,7 +226,7 @@ Confirma `scope` mínimo. Manifest.json pode autorizar capabilities (background 
 ## Cross-references
 
 - [`../analises/16-headers-http.md`](../analises/16-headers-http.md) — HSTS, CSP
-- [`../analises/xss.md`](../analises/xss.md) — vetores que injetam SW
+- [`../analises/01-xss.md`](../analises/01-xss.md) — vetores que injetam SW
 - [`../analises/17-dependencias.md`](../analises/17-dependencias.md) — workbox/next-pwa supply chain
 - [`../linguagens/javascript-typescript.md`](../linguagens/javascript-typescript.md)
 

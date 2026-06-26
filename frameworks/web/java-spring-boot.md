@@ -88,7 +88,7 @@ public UserDto update(@Valid @RequestBody UpdateProfileDto dto, Principal princi
 
 ## JPA / Hibernate queries
 
-Coberto em `analises/query-builders-orm.md` e `linguagens/java.md`.
+Coberto em `analises/10-query-builders-orm.md` e `linguagens/java.md`.
 
 ```java
 // BAD

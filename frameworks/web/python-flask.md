@@ -83,7 +83,7 @@ def create_user():
 
 ## SQL — SQLAlchemy
 
-Coberto em `analises/query-builders-orm.md`.
+Coberto em `analises/10-query-builders-orm.md`.
 
 ```python
 # BAD

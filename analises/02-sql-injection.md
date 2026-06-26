@@ -74,7 +74,7 @@ db.query('SELECT * FROM x WHERE id = ?', [id]);
 - [ ] `IN (...)` com array → gerar placeholders dinâmicos (`?,?,?`)
 - [ ] SAST tool (Semgrep, CodeQL, Snyk) na CI a procurar SQLi patterns
 - [ ] DB user com privilégios mínimos (sem DROP/GRANT em prod)
-- [ ] Plus: ver `analises/query-builders-orm.md` para padrões por ORM
+- [ ] Plus: ver `analises/10-query-builders-orm.md` para padrões por ORM
 
 ## Falsos positivos
 - Queries totalmente estáticas (sem variáveis).

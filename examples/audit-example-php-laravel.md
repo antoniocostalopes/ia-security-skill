@@ -77,7 +77,7 @@ STRIPE_SECRET=sk_live_PLACEHOLDER_xxx
 # Relatório de Segurança — my-shop
 
 **Data:** 2026-05-06
-**Auditor:** IA Security Skill v1.0.0
+**Auditor:** IA Security Skill v1.1.0 — por António Lopes
 **Stack:** Laravel 10 · MySQL · PHP 8.x
 **Ficheiros analisados:** 4
 

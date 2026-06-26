@@ -4,7 +4,7 @@
 
 [![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red.svg)](https://github.com/antoniocostalopes/ia-security-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)]()
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)]()
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-native-purple)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![EN](https://img.shields.io/badge/lang-EN-blue)]()
@@ -95,15 +95,18 @@ Chrome · Firefox · Safari — Manifest v3, content scripts, message passing, C
 
 Claude Code reads the frontmatter in [`SKILL.md`](SKILL.md) and activates the skill when your prompt matches the description (e.g. *"audit"*, *"security review"*, *"vulnerabilities"*).
 
-The skill runs a 7-phase workflow:
+The skill runs a phase 0–8 workflow (core: 1–7; phases 0, 1.5 and 8 are light/optional):
 
+0. 🎯 **Scoping** — clarifies target, depth and mode (only if ambiguous)
 1. 🔎 **Reconnaissance** — reads manifests (`package.json`, `composer.json`, `requirements.txt`, `Info.plist`, `Dockerfile`, `manifest.json`, `tauri.conf.json`, `wails.json`, `*.tf`, `*.sol`, etc.) to detect the stack
+1.5. 🧰 **Tooling sweep** *(optional)* — runs available scanners (Semgrep/CodeQL/gitleaks) for a deterministic layer; without them, continues 100% AI
 2. 🧪 **Universal analysis** — 24 categories applied to any project
 3. 🎯 **Specific analysis** — loads only the relevant files from [`linguagens/`](linguagens/) and [`frameworks/`](frameworks/)
 4. 🔗 **Attack chains** — combines findings (minimum 3 chains) to escalate severity
-5. 🪞 **Self-review** — confidence scoring (95%/80%/60%/40%) and false positive filtering
-6. 📈 **Score & hardening level** — formula in [`relatorio/score-blindagem.md`](relatorio/score-blindagem.md)
+5. 🪞 **Self-review & reconciliation** — confidence scoring (95%/80%/60%/40%), tool↔AI merge, false positive filtering
+6. 📈 **Score & posture** — formula in [`relatorio/score-blindagem.md`](relatorio/score-blindagem.md) + secure/less secure/insecure map ([`relatorio/postura-matriz.md`](relatorio/postura-matriz.md))
 7. 📝 **Report** — fixed template from [`relatorio/template.md`](relatorio/template.md)
+8. 🔧 **Assisted remediation** *(`/blinda` only)* — applies fixes with per-finding confirmation (shows diff → `Apply? (y/n)`)
 
 ### 📚 Hierarchical loading — 3 layers
 
@@ -116,7 +119,8 @@ The skill loads only what it needs for the detected stack:
 + Mobile (if applicable)    → mobile/        (up to 16 MASVS files)
 + Desktop (if applicable)   → desktop/       (Electron / Tauri / Wails)
 + Extensions (if applicable)→ extensions/    (Browser extensions MV3)
-+ Other areas (if relevant) → outras-areas/  (21 specialised domains)
++ Other areas (if relevant) → outras-areas/  (20 specialised domains)
++ Tooling (if scanners)     → tooling/       (Semgrep/CodeQL/secrets + rules pack)
 ```
 
 ⚡ At runtime: 15–50 active files depending on the stack.
@@ -126,11 +130,13 @@ The skill loads only what it needs for the detected stack:
 A single Markdown report containing:
 
 - 🏆 **Score 0–100** + hardening level (Critical → Hardened)
+- 🟢🟡🔴 **Posture map** — every area classified secure / less secure / insecure (not just the problems)
 - 🗺️ **Attack surface map** (entry points, trust boundaries)
 - 🔗 **Attack chains** (minimum 3 exploitation chains)
 - 📋 **Executive summary** (client) + **Technical summary** (devs)
-- 🔬 **Detailed findings** with severity, file:line, vulnerable code, exploitation, **copy-paste fix**, confidence
+- 🔬 **Detailed findings** with severity, **source** (AI/Semgrep/CodeQL/secret-scan), file:line, vulnerable code, exploitation, **copy-paste fix**, confidence
 - 🛠️ **4-phase remediation plan** (Criticals now → Hardening at the end)
+- 🔧 **Applied-fixes log** (`/blinda` mode: applied/declined/partial, with before/after score)
 - ✅ **Pre-production checklist**
 
 📂 Real examples:
@@ -156,10 +162,11 @@ seguranca/
 ├── mobile/                   ← 16 MASVS-aligned files
 ├── desktop/                  ← Electron, Tauri, Wails
 ├── extensions/               ← Browser extensions (Manifest v3)
-├── outras-areas/             ← 21 specialised domains
+├── outras-areas/             ← 20 specialised domains
 ├── examples/                 ← 5 complete audit examples
-├── relatorio/                ← output templates (score, template, checklist)
-├── commands/                 ← optional slash commands (/audita, /audita-rapido, /audita-diff)
+├── relatorio/                ← output templates (score, posture, template, checklist)
+├── tooling/                  ← tooling layer (Semgrep/CodeQL/secrets) + own rules pack
+├── commands/                 ← optional slash commands (/audita, /audita-rapido, /audita-diff, /blinda)
 ├── agents/                   ← optional subagent (auditor-seguranca)
 └── .github/                  ← CI workflows + issue/PR templates
 ```
@@ -172,13 +179,13 @@ cd ~/.claude/skills/seguranca && git pull
 
 ## ✨ Optional extras
 
-### ⚡ Slash commands `/audita*`
+### ⚡ Slash commands `/audita*` and `/blinda`
 
-Deterministic shortcuts `/audita`, `/audita-rapido`, `/audita-diff`:
+Deterministic shortcuts `/audita`, `/audita-rapido`, `/audita-diff` (report only) and `/blinda` (audit + fix):
 
 ```bash
 mkdir -p ~/.claude/commands
-cp ~/.claude/skills/seguranca/commands/audita*.md ~/.claude/commands/
+cp ~/.claude/skills/seguranca/commands/{audita*,blinda}.md ~/.claude/commands/
 ```
 
 📖 See [`commands/README.md`](commands/README.md).
@@ -225,7 +232,9 @@ Direct, helpful, honest. No theatrical alarmism. Every finding has a copy-paste 
 
 ## 🏷️ Version
 
-**v1.0.0** — Initial public release. Native Claude Code skill with 24 universal analyses, 18 languages, 34 frameworks, mobile track (MASVS), desktop (Electron/Tauri/Wails), browser extensions (MV3), 21 specialised areas (including LLM agents, service mesh, DNS, email infra, multi-tenant SaaS, WebAssembly, PWA, games, post-quantum crypto), self-review pass, confidence scoring, and 5 real audit examples. 155 .md files.
+**v1.1.0** — Full validation + remediation + tooling layer. Adds to v1.0: **posture map** (secure/less secure/insecure per area), **assisted remediation** `/blinda` (applies fixes with per-finding confirmation), **hybrid tooling layer** (Semgrep/CodeQL/gitleaks with graceful degradation, cross-platform via Docker), **own Semgrep rules pack** distilled from the catalogs, and self-hardening (provenance, guardrails, anti-exfiltration). 163 .md files.
+
+**v1.0.0** — Initial public release. Native Claude Code skill with 24 universal analyses, 18 languages, 34 frameworks, mobile track (MASVS), desktop (Electron/Tauri/Wails), browser extensions (MV3), 20 specialised areas, self-review pass, confidence scoring, and 5 real audit examples.
 
 📅 See [CHANGELOG.md](CHANGELOG.md) for full details.
 

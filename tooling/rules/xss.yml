@@ -1,0 +1,56 @@
+# XSS — destilado de analises/01-xss.md
+# Categoria universal: XSS · CWE-79
+rules:
+  - id: js-dom-innerhtml-sink
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      Atribuição a innerHTML/outerHTML com dados dinâmicos — XSS DOM.
+      Usa textContent, ou sanitiza com DOMPurify antes de inserir HTML.
+    metadata:
+      category: "XSS"
+      cwe: "CWE-79"
+      confidence: medium
+      source: analises/01-xss.md
+    patterns:
+      - pattern-either:
+          - pattern: $EL.innerHTML = $X
+          - pattern: $EL.outerHTML = $X
+          - pattern: document.write($X)
+      - pattern-not: $EL.innerHTML = "..."
+      - pattern-not: $EL.innerHTML = DOMPurify.sanitize(...)
+
+  - id: react-dangerously-set-inner-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      dangerouslySetInnerHTML com valor dinâmico — XSS no React.
+      Sanitiza com DOMPurify ou evita injetar HTML cru.
+    metadata:
+      category: "XSS"
+      cwe: "CWE-79"
+      confidence: medium
+      source: analises/01-xss.md
+    patterns:
+      - pattern: "dangerouslySetInnerHTML={{__html: $X}}"
+      - pattern-not: "dangerouslySetInnerHTML={{__html: DOMPurify.sanitize(...)}}"
+
+  - id: php-echo-unescaped-request
+    languages: [php]
+    severity: ERROR
+    message: >
+      Output direto de input do utilizador sem escape — XSS refletido.
+      Usa htmlspecialchars()/esc_html() antes de imprimir.
+    metadata:
+      category: "XSS"
+      cwe: "CWE-79"
+      confidence: high
+      source: analises/01-xss.md
+    patterns:
+      - pattern-either:
+          - pattern: echo $_GET[...];
+          - pattern: echo $_POST[...];
+          - pattern: echo $_REQUEST[...];
+          - pattern: print $_GET[...];
+      - pattern-not: echo htmlspecialchars(...);
+      - pattern-not: echo esc_html(...);

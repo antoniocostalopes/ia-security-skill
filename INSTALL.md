@@ -85,19 +85,19 @@ claude
 > audita este projeto
 ```
 
-Em ~30 segundos recebes um relatório Markdown com score, attack chains, achados e fixes. Ver [USAGE.md](USAGE.md) para detalhes.
+Em ~30 segundos recebes um relatório Markdown com score, mapa de postura (seguro/menos seguro/inseguro), attack chains, achados e fixes. Ver [USAGE.md](USAGE.md) para detalhes. Para auditar **e corrigir**, usa `/blinda` ou diz *"blinda este projeto"*.
 
 ---
 
 ## Extras opcionais
 
-### Slash commands `/audita*`
+### Slash commands `/audita*` e `/blinda`
 
-Atalhos `/audita`, `/audita-rapido`, `/audita-diff` para invocação determinística:
+Atalhos `/audita`, `/audita-rapido`, `/audita-diff` (só relatório) e `/blinda` (audita + corrige) para invocação determinística:
 
 ```bash
 mkdir -p ~/.claude/commands
-cp ~/.claude/skills/seguranca/commands/audita*.md ~/.claude/commands/
+cp ~/.claude/skills/seguranca/commands/{audita*,blinda}.md ~/.claude/commands/
 ```
 
 Detalhes em [`commands/README.md`](commands/README.md).

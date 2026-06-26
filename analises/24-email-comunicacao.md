@@ -192,7 +192,7 @@ def send_otp():
 
 ## 7. Webhooks outbound (a tua app a chamar)
 
-Já coberto em `webhooks-integracoes.md` mas reforçar:
+Já coberto em `12-webhooks-integracoes.md` mas reforçar:
 - Allowlist de URLs de destino se cliente configurar.
 - Mascarar dados sensíveis no payload se possível.
 - Retry com backoff exponencial, **com limite máximo** (não retry infinito).

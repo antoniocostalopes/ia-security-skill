@@ -4,7 +4,7 @@
 
 [![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red.svg)](https://github.com/antoniocostalopes/ia-security-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)]()
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)]()
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-native-purple)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![PT](https://img.shields.io/badge/lang-pt--PT-green)]()
@@ -33,7 +33,7 @@ claude
 > audita este projeto
 ```
 
-⏱️ Em ~30 segundos recebes um relatório Markdown com score, attack chains, achados detalhados e fixes copy-paste.
+⏱️ Em ~30 segundos recebes um relatório Markdown com score, **mapa de postura** (seguro/menos seguro/inseguro por área), attack chains, achados detalhados e fixes copy-paste.
 
 💬 Frases equivalentes que ativam a skill:
 - *"audita este projeto"*
@@ -41,6 +41,9 @@ claude
 - *"audita src/ antes do deploy"*
 - *"vê se este código tem vulnerabilidades"*
 - *"usa a skill seguranca em [path]"*
+
+🔧 Para **auditar e corrigir** na mesma sessão (aplica fixes com confirmação por achado):
+- *"blinda este projeto"* · *"audita e corrige o que encontrares"* · ou o comando `/blinda`
 
 ## 🔍 O que cobre
 
@@ -95,15 +98,18 @@ Chrome · Firefox · Safari — Manifest v3, content scripts, message passing, C
 
 O Claude Code lê o frontmatter de [`SKILL.md`](SKILL.md) e ativa a skill quando o teu pedido bate com a descrição (ex: *"audita"*, *"security review"*, *"vulnerabilidades"*).
 
-A skill executa um workflow em 7 fases:
+A skill executa um workflow de fases 0 a 8 (núcleo: 1-7; fases 0, 1.5 e 8 são leves/opcionais):
 
+0. 🎯 **Scoping** — clarifica alvo, profundidade e modo (só se ambíguo)
 1. 🔎 **Reconhecimento** — lê manifests (`package.json`, `composer.json`, `requirements.txt`, `Info.plist`, `Dockerfile`, `manifest.json`, `tauri.conf.json`, `wails.json`, `*.tf`, `*.sol`, etc.) para detetar stack
+1.5. 🧰 **Tooling sweep** *(opcional)* — corre scanners disponíveis (Semgrep/CodeQL/gitleaks) para uma camada determinística; sem eles, segue 100% IA
 2. 🧪 **Análise universal** — 24 categorias aplicadas a qualquer projeto
 3. 🎯 **Análise específica** — carrega só os ficheiros de [`linguagens/`](linguagens/) e [`frameworks/`](frameworks/) relevantes
 4. 🔗 **Attack chains** — combina achados (mínimo 3 cadeias) para escalar severidade
-5. 🪞 **Self-review** — confidence scoring (95%/80%/60%/40%) e filtragem de falsos positivos
-6. 📈 **Score & blindagem** — fórmula em [`relatorio/score-blindagem.md`](relatorio/score-blindagem.md)
+5. 🪞 **Self-review & reconciliação** — confidence scoring (95%/80%/60%/40%), merge tool↔IA, filtragem de falsos positivos
+6. 📈 **Score & postura** — fórmula em [`relatorio/score-blindagem.md`](relatorio/score-blindagem.md) + mapa seguro/menos seguro/inseguro ([`relatorio/postura-matriz.md`](relatorio/postura-matriz.md))
 7. 📝 **Relatório** — template fixo em [`relatorio/template.md`](relatorio/template.md)
+8. 🔧 **Remediação assistida** *(só `/blinda`)* — aplica fixes com confirmação por achado (mostra diff → `Aplicar? (s/n)`)
 
 ### 📚 Carregamento hierárquico — 3 camadas
 
@@ -116,7 +122,8 @@ A IA carrega só o que precisa (não bloat por carregar tudo):
 + Mobile (se aplicável)      → mobile/        (até 16 ficheiros MASVS)
 + Desktop (se aplicável)     → desktop/       (Electron / Tauri / Wails)
 + Extensions (se aplicável)  → extensions/    (Browser extensions MV3)
-+ Outras áreas (se relevante)→ outras-areas/  (21 domínios especializados)
++ Outras áreas (se relevante)→ outras-areas/  (20 domínios especializados)
++ Tooling (se scanners)      → tooling/       (Semgrep/CodeQL/secrets + pack de regras)
 ```
 
 ⚡ Em runtime: 15-50 ficheiros ativos conforme stack.
@@ -126,11 +133,13 @@ A IA carrega só o que precisa (não bloat por carregar tudo):
 Relatório Markdown único com:
 
 - 🏆 **Score 0-100** + nível de blindagem (Crítico → Blindado)
+- 🟢🟡🔴 **Mapa de postura** — cada área classificada seguro / menos seguro / inseguro (não só os problemas)
 - 🗺️ **Mapa de superfícies de ataque** (entry points, trust boundaries)
 - 🔗 **Attack chains** (mínimo 3 cadeias de exploração)
 - 📋 **Resumo executivo** (cliente) + **Resumo técnico** (devs)
-- 🔬 **Achados detalhados** com severidade, ficheiro:linha, código vulnerável, exploração, **fix copy-paste**, confidence
+- 🔬 **Achados detalhados** com severidade, **fonte** (IA/Semgrep/CodeQL/secret-scan), ficheiro:linha, código vulnerável, exploração, **fix copy-paste**, confidence
 - 🛠️ **Plano de correção em 4 fases** (Críticos agora → Hardening no fim)
+- 🔧 **Log de correções aplicadas** (em modo `/blinda`: aplicado/recusado/parcial, com score antes/depois)
 - ✅ **Checklist pré-produção**
 
 📂 Ver exemplos reais:
@@ -160,8 +169,9 @@ seguranca/
 │                                Multi-tenant SaaS, LLM agents, Games, Post-quantum crypto,
 │                                ML, Web3, IoT, Privacidade/Compliance
 ├── examples/                 ← 5 exemplos de auditorias completas
-├── relatorio/                ← templates de output (score, template, checklist)
-├── commands/                 ← slash commands opcionais (/audita, /audita-rapido, /audita-diff)
+├── relatorio/                ← templates de output (score, postura, template, checklist)
+├── tooling/                  ← camada de ferramentas (Semgrep/CodeQL/secrets) + pack de regras próprio
+├── commands/                 ← slash commands opcionais (/audita, /audita-rapido, /audita-diff, /blinda)
 ├── agents/                   ← subagent opcional (auditor-seguranca)
 └── .github/                  ← CI workflows + issue/PR templates
 ```
@@ -203,7 +213,9 @@ Direto, prestável, honesto. Sem alarmismo teatral. Cada achado tem fix copy-pas
 
 ## 🏷️ Versão
 
-**v1.0.0** — Release inicial pública. Skill nativa Claude Code com 24 análises universais, 18 linguagens, 34 frameworks, track mobile (MASVS), desktop (Electron/Tauri/Wails), browser extensions (MV3), 21 áreas especializadas (incluindo LLM agents, service mesh, DNS, email infra, multi-tenant SaaS, WebAssembly, PWA, games, post-quantum crypto), self-review pass, confidence scoring e 5 examples reais. 155 ficheiros .md.
+**v1.1.0** — Validação completa + remediação + camada de ferramentas. Acrescenta à v1.0: **mapa de postura** (seguro/menos seguro/inseguro por área), **remediação assistida** `/blinda` (aplica fixes com confirmação por achado), **camada de ferramentas híbrida** (Semgrep/CodeQL/gitleaks com degradação graciosa, cross-platform via Docker), **pack de regras Semgrep próprio** distilado dos catálogos, e hardening da própria skill (proveniência, guardrails, anti-exfiltração). 163 ficheiros .md.
+
+**v1.0.0** — Release inicial pública. Skill nativa Claude Code com 24 análises universais, 18 linguagens, 34 frameworks, track mobile (MASVS), desktop (Electron/Tauri/Wails), browser extensions (MV3), 20 áreas especializadas, self-review pass, confidence scoring e 5 examples reais.
 
 📅 Ver [CHANGELOG.md](CHANGELOG.md) para detalhes.
 

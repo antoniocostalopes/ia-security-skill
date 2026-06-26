@@ -235,10 +235,10 @@ Mais seguro que webRequest porque rules são declarativas (não código arbitrá
 
 ## Cross-references
 
-- [`../analises/xss.md`](../analises/xss.md) — XSS aplicável a popup/options pages
+- [`../analises/01-xss.md`](../analises/01-xss.md) — XSS aplicável a popup/options pages
 - [`../analises/16-headers-http.md`](../analises/16-headers-http.md) — CSP geral
 - [`../linguagens/javascript-typescript.md`](../linguagens/javascript-typescript.md) — JS pitfalls
-- [`../analises/tokens.md`](../analises/tokens.md) — armazenamento de tokens
+- [`../analises/08-tokens.md`](../analises/08-tokens.md) — armazenamento de tokens
 
 ## Recursos
 

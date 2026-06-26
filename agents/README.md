@@ -10,7 +10,7 @@ Subagent definitions para Claude Code. Permitem delegar a auditoria a um sub-con
 
 | Nome | Para quê |
 |---|---|
-| `auditor-seguranca` | Executa workflow completo das 7 fases e devolve relatório Markdown |
+| `auditor-seguranca` | Executa o workflow de auditoria (fases 0-7, com mapa de postura) e devolve relatório Markdown; remediação (Fase 8) fica para o agente principal |
 
 ## Ativar o subagent
 

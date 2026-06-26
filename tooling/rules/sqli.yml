@@ -1,0 +1,79 @@
+# SQL Injection — destilado de analises/02-sql-injection.md + query-builders-orm.md
+# Categoria universal: SQL Injection · CWE-89
+# pattern-not exclui o caso seguro (prepared/parametrizado) — as exclusões do
+# analises/00-falsos-positivos-comuns.md viram código.
+rules:
+  - id: php-wpdb-interpolated-query
+    languages: [php]
+    severity: ERROR
+    message: >
+      Query $wpdb com variável interpolada/concatenada — SQL Injection.
+      Usa $wpdb->prepare() com placeholders (%s, %d).
+    metadata:
+      category: "SQL Injection"
+      cwe: "CWE-89"
+      confidence: high
+      source: analises/02-sql-injection.md
+    patterns:
+      - pattern-either:
+          - pattern: $WPDB->query("...$X...")
+          - pattern: $WPDB->get_results("...$X...")
+          - pattern: $WPDB->get_var("...$X...")
+          - pattern: $WPDB->query("..." . $X)
+      - pattern-not: $WPDB->query($WPDB->prepare(...))
+      - pattern-not: $WPDB->get_results($WPDB->prepare(...))
+      - pattern-not: $WPDB->get_var($WPDB->prepare(...))
+
+  - id: php-pdo-concatenated-query
+    languages: [php]
+    severity: ERROR
+    message: >
+      Query PDO/mysqli construída por concatenação com input — SQL Injection.
+      Usa prepared statements com bindParam/placeholders.
+    metadata:
+      category: "SQL Injection"
+      cwe: "CWE-89"
+      confidence: high
+      source: analises/02-sql-injection.md
+    patterns:
+      - pattern-either:
+          - pattern: $DB->query("..." . $X)
+          - pattern: $DB->exec("..." . $X)
+          - pattern: mysqli_query($CONN, "..." . $X)
+
+  - id: python-sql-string-formatting
+    languages: [python]
+    severity: ERROR
+    message: >
+      Query SQL formatada com f-string / % / .format() — SQL Injection.
+      Passa os valores como parâmetros: cursor.execute(sql, (params,)).
+    metadata:
+      category: "SQL Injection"
+      cwe: "CWE-89"
+      confidence: high
+      source: analises/02-sql-injection.md
+    patterns:
+      - pattern-either:
+          - pattern: $CURSOR.execute(f"...")
+          - pattern: $CURSOR.execute("..." % $X)
+          - pattern: $CURSOR.execute("...".format(...))
+          - pattern: $CURSOR.execute("..." + $X)
+      - pattern-not: $CURSOR.execute(f"...", ...)
+
+  - id: js-sql-template-literal
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      Query SQL em template literal com interpolação — SQL Injection.
+      Usa queries parametrizadas ($1/?), não interpolação de strings.
+    metadata:
+      category: "SQL Injection"
+      cwe: "CWE-89"
+      confidence: high
+      source: analises/02-sql-injection.md
+    patterns:
+      - pattern-either:
+          - pattern: $DB.query(`...${$X}...`)
+          - pattern: $DB.query("..." + $X)
+          - pattern: $CONN.execute(`...${$X}...`)
+      - pattern-not: $DB.query(`...`, [...])

@@ -267,8 +267,8 @@ MCP (Model Context Protocol) servers que expõem tools devem:
 
 - [`ml-ai-security.md`](ml-ai-security.md) — base ML/AI
 - [`../analises/19-injection-server-side.md`](../analises/19-injection-server-side.md) — RCE patterns
-- [`../analises/tokens.md`](../analises/tokens.md) — API keys
-- [`../analises/permissoes.md`](../analises/permissoes.md) — autorização
+- [`../analises/08-tokens.md`](../analises/08-tokens.md) — API keys
+- [`../analises/04-permissoes.md`](../analises/04-permissoes.md) — autorização
 - [`multi-tenant-saas.md`](multi-tenant-saas.md) — vector DB tenant isolation
 
 ## Recursos
