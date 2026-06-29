@@ -1,7 +1,7 @@
 ---
 name: ia-security-skill
 description: Auditoria de segurança defensiva pré-entrega para projetos Claude Code. Cobre web, mobile (MASVS), cloud/IaC, web3 e ML/AI em 18 linguagens e 34 frameworks. Devolve relatório Markdown com score 0-100, mapa de postura (seguro/menos seguro/inseguro por área), attack chains e achados detalhados; opcionalmente aplica as correções no código com confirmação por achado. Ativa quando o developer pede para auditar, fazer security review, verificar vulnerabilidades, corrigir/blindar código antes do deploy.
-version: 1.1.1
+version: 1.1.2
 author: António Lopes
 license: MIT
 homepage: https://github.com/antoniocostalopes/ia-security-skill

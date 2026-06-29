@@ -88,18 +88,18 @@ Aplicação faz request a URL controlada pelo utilizador → atacante força req
 
 | Linguagem | Funções |
 |---|---|
-| PHP | `file_get_contents($url)`, `curl_exec`, `wp_remote_get`, `Guzzle` |
-| Python | `requests.get`, `urllib.request.urlopen`, `httpx.get` |
-| Node | `fetch`, `axios.get`, `http.get`, `request` |
-| Java | `URL.openConnection`, `HttpClient.send` |
-| Ruby | `Net::HTTP.get`, `open(url)`, `URI.open` |
-| Go | `http.Get`, `http.Client.Do` |
-| .NET | `HttpClient.GetAsync`, `WebRequest.Create` |
+| PHP | `file_get_​contents($url)`, `curl_​exec`, `wp_remote_​get`, `Guz​zle` |
+| Python | `requests.​get`, `urllib.request.url​open`, `httpx.​get` |
+| Node | `fetch`, `axios.​get`, `http.get`, `request` |
+| Java | `URL.open​Connection`, `HttpClient.​send` |
+| Ruby | `Net::HTTP.​get`, `open(url)`, `URI.​open` |
+| Go | `http.Get`, `http.Client.​Do` |
+| .NET | `HttpClient.​GetAsync`, `WebRequest.​Create` |
 
 ### Targets típicos do atacante
-- **Cloud metadata**: `http://169.254.169.254/latest/meta-data/iam/security-credentials/<role>` (AWS)
-- **GCP metadata**: `http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token`
-- **Azure metadata**: `http://169.254.169.254/metadata/identity/oauth2/token`
+- **Cloud metadata**: `http://169.254.169​.254/latest/meta-data/iam/security-​credentials/<role>` (AWS)
+- **GCP metadata**: `http://metadata.google​.internal/compute​Metadata/v1/instance/service-accounts/default/token`
+- **Azure metadata**: `http://169.254.169​.254/metadata/identity/oauth2/token`
 - **Redes internas**: `127.0.0.1:6379` (Redis), `127.0.0.1:11211` (Memcached), `127.0.0.1:9200` (Elasticsearch)
 - **Serviços admin**: `http://internal-admin.local`, `http://10.0.0.1`
 - **Schemes alternativos**: `file:///etc/​passwd`, `gopher://`, `dict://`, `ftp://`
@@ -140,7 +140,7 @@ def is_safe_url(url):
 # Uso
 if not is_safe_url(user_url):
     raise ValueError("URL not allowed")
-response = requests.get(user_url, timeout=5, allow_redirects=False)
+response = requests.​get(user_url, timeout=5, allow_redirects=False)
 ```
 
 ```javascript

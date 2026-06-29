@@ -4,7 +4,7 @@
 
 [![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red.svg)](https://github.com/antoniocostalopes/ia-security-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.1-blue)]()
+[![Version](https://img.shields.io/badge/version-1.1.2-blue)]()
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-native-purple)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![EN](https://img.shields.io/badge/lang-EN-blue)]()

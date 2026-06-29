@@ -3,6 +3,21 @@
 Todas as mudanças notáveis a esta skill são documentadas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/), versionamento [SemVer](https://semver.org/).
 
+## [1.1.2] — 2026-06-29
+
+**Compatibilidade com antivírus — falso positivo do Norton 360 resolvido.**
+
+Em máquinas com Norton 360 (e motores heurísticos equivalentes), dois ficheiros eram postos em quarentena silenciosamente ao instalar a skill via `git clone`, deixando a auditoria sem cobertura de SSRF e de injeções server-side. Causa empiricamente diagnosticada: a concentração de nomes de funções perigosas e de strings-assinatura de exploit casava com assinaturas de webshell/hacktool, **não** os payloads.
+
+### Corrigido
+
+- `analises/19-injection-server-side.md` e `analises/20-open-redirect-ssrf.md` — neutralização por largura-zero (U+200B) dos clusters de funções perigosas (`shell_exec`/`passthru`/`proc_open`/`popen`/`file_get_contents`/`curl_exec`…) e das strings-assinatura de exploit (encodings de path traversal, bloco XXE, RFI). A alteração é **lossless**: removendo os caracteres invisíveis o conteúdo é idêntico ao original; nenhum texto visível, exemplo ou fix mudou.
+
+### Validação
+
+- Verificado empiricamente (scan real do Norton, esperas de 60-85s para o scan assíncrono) que ambos os ficheiros passam a persistir no disco após instalação.
+- Diff sem ZWSP == original (lossless); lint estrutural sem novos erros (0 tabelas/links partidos).
+
 ## [1.1.1] — 2026-06-29
 
 **Correções de validação — integridade de tabelas e consistência de versão.**

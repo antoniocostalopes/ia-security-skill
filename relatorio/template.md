@@ -8,7 +8,7 @@
 # Relatório de Segurança — <NOME DO PROJETO>
 
 **Data:** <YYYY-MM-DD>
-**Auditor:** IA Security Skill v1.1.1 — por António Lopes ([@antoniocostalopes](https://github.com/antoniocostalopes/ia-security-skill))
+**Auditor:** IA Security Skill v1.1.2 — por António Lopes ([@antoniocostalopes](https://github.com/antoniocostalopes/ia-security-skill))
 **Stack:** <PHP X.Y / WordPress X.Y / Node Z / etc.>
 **Ficheiros analisados:** <N>
 **Linhas de código:** <N> (aprox.)
@@ -274,5 +274,5 @@ Resolve **Baixos** e estabelece processo.
 
 ---
 
-> *Relatório gerado pela **IA Security Skill** v1.1.1 — auditoria de segurança defensiva pré-entrega para Claude Code. Criada por **António Lopes** · [github.com/antoniocostalopes/ia-security-skill](https://github.com/antoniocostalopes/ia-security-skill) · Licença MIT.*
+> *Relatório gerado pela **IA Security Skill** v1.1.2 — auditoria de segurança defensiva pré-entrega para Claude Code. Criada por **António Lopes** · [github.com/antoniocostalopes/ia-security-skill](https://github.com/antoniocostalopes/ia-security-skill) · Licença MIT.*
 ````
