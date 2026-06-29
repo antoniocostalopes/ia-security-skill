@@ -9,8 +9,8 @@
 | `system`, `exec`, `` ` `` (backticks), `IO.popen`, `Open3.*` | Command injection |
 | `Marshal.load`, `Marshal.restore` | Deserialization RCE |
 | `YAML.load` (sem `safe_load`) | RCE |
-| `Kernel.open(input)` | Command exec se input começa com `|` |
-| `URI.open(input)` (substituto de `open-uri`) | SSRF + idem `|` issue |
+| `Kernel.open(input)` | Command exec se input começa com `\|` |
+| `URI.open(input)` (substituto de `open-uri`) | SSRF + idem `\|` issue |
 | `File.read(input)`, `IO.read(input)` | Path traversal |
 | `ERB` com input | SSTI |
 | `Object.const_get(input)` | Acesso arbitrário |

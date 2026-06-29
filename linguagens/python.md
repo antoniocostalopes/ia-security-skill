@@ -16,7 +16,7 @@
 | `open(userPath)` | Path traversal |
 | `requests.get(userURL)` | SSRF |
 | `urllib.request.urlopen(userURL)` | SSRF |
-| `tempfile.mktemp()` (deprecated) | TOCTOU race | usa `mkstemp()` |
+| `tempfile.mktemp()` (deprecated) | TOCTOU race — usa `mkstemp()` |
 
 ## Idiomas inseguros
 

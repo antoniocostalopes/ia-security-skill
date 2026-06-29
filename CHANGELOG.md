@@ -3,6 +3,25 @@
 Todas as mudanças notáveis a esta skill são documentadas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/), versionamento [SemVer](https://semver.org/).
 
+## [1.1.1] — 2026-06-29
+
+**Correções de validação — integridade de tabelas e consistência de versão.**
+
+### Corrigido
+
+- `linguagens/python.md` — linha da tabela de sinks com 3 células numa tabela de 2 colunas; o fix `usa mkstemp()` desaparecia no render. Fundido na célula de risco.
+- `linguagens/ruby.md` — `|` literal não escapado dentro de inline code (`Kernel.open`/`URI.open`) partia a coluna da tabela e truncava o texto; escapado como `\|`.
+
+### Alterado
+
+- Versão sincronizada em todas as referências autoritativas (`SKILL.md`, badges dos READMEs, assinatura do `relatorio/template.md`).
+
+### Validação
+
+- Integridade de links internos confirmada (0 links partidos em 159 ficheiros `.md`).
+- Contagens declaradas verificadas: 18 linguagens · 34 frameworks · 24 categorias de análise · 4 slash commands.
+- Confirmada a neutralização anti-AV dos payloads pedagógicos (sem assinaturas contíguas de EICAR, webshells, download cradles, reverse shells, Log4Shell, `xp_cmdshell` ou `WAITFOR DELAY`).
+
 ## [1.1.0] — 2026-06-26
 
 **Validação completa de projeto (0-100) + remediação assistida.**
